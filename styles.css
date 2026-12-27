@@ -148,9 +148,9 @@ figcaption { margin-top: 0.75rem; }
 .hero { padding-top: clamp(2rem, 4.5vw, 3.75rem); }
 .hero-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--gap) clamp(2rem, 6vw, 5.5rem); align-items: end; }
 .hero .statement {
-  margin-top: 1.125rem; max-width: 25ch;
+  margin-top: 1.125rem; max-width: 38ch;
   font-size: clamp(1.5rem, 2.9vw, 2.3125rem); line-height: 1.22;
-  color: var(--ink-2); text-wrap: balance;
+  color: var(--ink); text-wrap: balance;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.5rem; }
 
