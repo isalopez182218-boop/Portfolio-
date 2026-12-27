@@ -1,49 +1,36 @@
 # Photos on the site
 
-Every picture lives in `images/`. To swap one, upload a new file with the
-**exact same name** — nothing in `index.html` changes.
+Originals live in `images/`. The page shows smaller WebP copies from
+`images/w/` and links each one to its original, which opens in the photo viewer.
 
-## Shown directly on the page (projects)
-
-| File | Project |
+| Folder | What it holds |
 | --- | --- |
-| `cfd-velocity-cruise.png`, `cfd-velocity-aoa10.png`, `cfd-pressure-cruise.png` | NACA 2412 CFD |
-| `bike-assembly.jpg`, `bike-frame-fea.png`, `bike-beam-model.png` | Bicycle design |
-| `jib-crane-fea.png` | Jib crane |
-| `subway-thermal.jpg`, `subway-thermal-camera.jpg` | Subway heat research |
-| `bulldozer-robot.jpg`, `bulldozer-detail.jpg` | Bulldozer MK I |
-| `robotic-arm.jpg`, `robotic-arm-lab.jpg` | Six-DOF robotic arm |
-| `bridge-load-test.jpg`, `bridge-truss.jpg` | Tongue-depressor bridge |
+| `images/` | Coursework and research figures |
+| `images/aplp/` | Power line peeler: model, printed parts, assembly, electronics |
+| `images/cnc/` | Fusion toolpaths and fixture |
+| `images/drone/` | Generative design frame |
+| `images/leadership/`, `images/conferences/` | Program and conference photos |
+| `images/w/` | WebP copies at 480, 960 and 1600 px wide |
+| `video/` | Fixture simulation, 12 s, silent, with its poster image |
 
-## Behind a click (galleries)
+## Add a photo
 
-`images/leadership/` — 3 photos, under the IMPACT section
-`images/conferences/` — 10 photos, under the Conferences section
+1. Save the original in the right folder: about 1600 px wide, under 400 KB,
+   lowercase name with no spaces. GitHub treats `Photo.jpg` and `photo.jpg` as
+   different files.
+2. Make WebP copies with <https://squoosh.app> at 480, 960 and 1600 px wide.
+   Name them `images/w/<folder>-<name>-<width>.webp`.
+3. In `index.html`, copy a neighbouring `<a class="shot">` block. Change the
+   `href`, the file names in `src` and `srcset`, `width`, `height`, `alt` and
+   the caption.
 
-Both are collapsed by default. A visitor clicks **Photos from the program** or
-**Photos from the conferences** to open the grid, then clicks any thumbnail for
-the full-size version. The images don't download until someone opens the
-gallery, so the page still loads fast.
+To replace a photo, replace the original **and** its WebP copies.
 
-To add one: drop the file in the folder, then copy an existing `<figure>` block
-inside that gallery's `<div class="gal-grid">` and change the three places the
-filename appears (`data-full`, `src`, and the caption).
+## Photos that would help next
 
-## Still missing
-
-Three project cards have no photo because those folders were empty:
-
-- **Impulse turbine** — the velocity triangle PNGs you have are broken (labels
-  overlapping, triangles collapsed to a flat line). Re-run the MATLAB plot and
-  send it.
-- **Materials selection** — the Ashby chart from ME 461.
-- **Residential design** — the floor plan or a Sizer screenshot.
-
-## Rules
-
-- Lowercase filenames, no spaces. GitHub is case-sensitive; Windows isn't.
-  This is the usual reason an image works locally and breaks once published.
-- Resize to about 1600px wide before uploading — <https://squoosh.app> is quick.
-  Target under 300 KB.
-- JPG for photographs, PNG for plots, screenshots and CAD renders.
-- Write real `alt` text describing what's in the shot.
+- The printed drone frame, and the drone as it is assembled
+- The milled, drilled and tapped block from the Levy shop program
+- The cable stripper cutting its first cable
+- Impulse turbine velocity triangles (the current MATLAB plots are broken)
+- The Ashby chart from ME 46100
+- The floor plan from the residential design project

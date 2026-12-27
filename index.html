@@ -3,434 +3,415 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Isaac M. Morel Lopez — Mechanical Engineering Portfolio</title>
-<meta name="description" content="Mechanical engineering portfolio: CFD, structural FEA and fatigue design, thermal systems, mechatronics, and peer-reviewed published research on heat in the NYC subway. CCNY 2027.">
+<title>Isaac M. Morel Lopez, Mechanical Engineering</title>
+<meta name="description" content="Mechanical engineering portfolio of Isaac M. Morel Lopez, City College of New York, 2027: machine design, GD&amp;T, CNC programming, 3D printing, FEA, CFD and published research.">
 <meta name="author" content="Isaac M. Morel Lopez">
-
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Isaac M. Morel Lopez — Mechanical Engineering Portfolio">
-<meta property="og:description" content="Design, simulation, and the check that they agree. CFD, FEA, thermal systems, mechatronics. CCNY 2027.">
+<meta property="og:title" content="Isaac M. Morel Lopez, Mechanical Engineering">
+<meta property="og:description" content="I design mechanical parts, plan how they get made, and check the numbers behind them.">
 <meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/">
 <meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EIM%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-/* ============================================================
-   DESIGN TOKENS
-   Every colour and size in this page comes from here.
-   Change a value once, the whole page follows.
-   ============================================================ */
-:root{
-  --bg:        #ffffff;   /* page background */
-  --bg-alt:    #f5f5f7;   /* the light grey band colour */
-  --card:      #ffffff;   /* card surface */
-  --text:      #1d1d1f;   /* near-black, never pure #000 */
-  --text-2:    #6e6e73;   /* secondary / caption grey */
-  --text-3:    #86868b;   /* faintest grey */
-  --line:      #d2d2d7;   /* hairline dividers */
-  --line-soft: #e8e8ed;
-  --blue:      #0066cc;   /* the one accent colour */
-  --blue-soft: #e8f0fb;
-  --shadow:    0 4px 24px rgba(0,0,0,.05);
-
-  --radius:    18px;
-  --radius-sm: 12px;
-  --page:      980px;     /* content width, same as apple.com */
-}
-
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#000000; --bg-alt:#0d0d0f; --card:#1a1a1c;
-    --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
-    --line:#2c2c2e; --line-soft:#232325;
-    --blue:#2997ff; --blue-soft:#12233a;
-    --shadow:0 4px 24px rgba(0,0,0,.5);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#000000; --bg-alt:#0d0d0f; --card:#1a1a1c;
-  --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
-  --line:#2c2c2e; --line-soft:#232325;
-  --blue:#2997ff; --blue-soft:#12233a;
-  --shadow:0 4px 24px rgba(0,0,0,.5);
-}
-
-/* ============================================================
-   BASE
-   ============================================================ */
-*{box-sizing:border-box;}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  font-size:17px;
-  line-height:1.55;
-  letter-spacing:-.011em;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.03em;text-wrap:balance;}
-p{margin:0;}
-a{color:var(--blue);text-decoration:none;}
-a:hover{text-decoration:underline;}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px;}
-img{max-width:100%;}
-
-.band{padding:96px 24px;}
-.band.grey{background:var(--bg-alt);}
-.page{max-width:var(--page);margin:0 auto;}
-
-.eyebrow{
-  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--text-3);
-}
-.lede{font-size:21px;line-height:1.45;color:var(--text-2);letter-spacing:-.015em;}
-
-/* ============================================================
-   NAV — translucent, sticks to the top
-   ============================================================ */
-.nav{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter:saturate(180%) blur(20px);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid var(--line-soft);
-}
-.nav-in{
-  max-width:var(--page);margin:0 auto;padding:0 24px;
-  height:48px;display:flex;align-items:center;gap:28px;
-}
-.nav-name{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--text);}
-.nav-name:hover{text-decoration:none;}
-.nav-links{margin-left:auto;display:flex;gap:26px;}
-.nav-links a{font-size:13px;color:var(--text-2);}
-.nav-links a:hover{color:var(--text);text-decoration:none;}
-@media (max-width:700px){.nav-links{display:none;}}
-
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{padding:104px 24px 80px;text-align:center;}
-.hero h1{
-  font-size:clamp(44px,8vw,80px);font-weight:700;letter-spacing:-.04em;
-  margin:14px 0 0;
-}
-.hero .role{
-  font-size:clamp(19px,3vw,26px);font-weight:600;letter-spacing:-.02em;
-  color:var(--text-2);margin-top:14px;
-}
-.hero .lede{max-width:660px;margin:26px auto 0;}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
-.btn{
-  display:inline-block;padding:11px 22px;border-radius:980px;
-  font-size:15px;font-weight:500;letter-spacing:-.01em;
-  transition:opacity .18s, background .18s;
-}
-.btn-solid{background:var(--blue);color:#fff;}
-.btn-solid:hover{opacity:.85;text-decoration:none;}
-.btn-ghost{border:1px solid var(--line);color:var(--text);}
-.btn-ghost:hover{background:var(--bg-alt);text-decoration:none;}
-
-/* ============================================================
-   STATS
-   ============================================================ */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
-.stat{text-align:center;}
-.stat b{
-  display:block;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.035em;
-  font-variant-numeric:tabular-nums;line-height:1;
-}
-.stat span{display:block;font-size:14px;color:var(--text-2);margin-top:12px;line-height:1.4;}
-
-/* ============================================================
-   SECTION HEADINGS
-   ============================================================ */
-.sec-title{font-size:clamp(30px,5vw,48px);font-weight:600;letter-spacing:-.035em;}
-.sec-sub{font-size:19px;color:var(--text-2);margin-top:16px;max-width:640px;letter-spacing:-.012em;}
-.sec-head{margin-bottom:44px;}
-
-/* ============================================================
-   FILTER PILLS
-   ============================================================ */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px;}
-.pill{
-  font-family:inherit;font-size:14px;font-weight:500;letter-spacing:-.01em;
-  padding:8px 16px;border-radius:980px;border:1px solid var(--line);
-  background:transparent;color:var(--text-2);cursor:pointer;
-  transition:background .18s,color .18s,border-color .18s;
-}
-.pill:hover{border-color:var(--text-3);color:var(--text);}
-.pill[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg);}
-
-/* ============================================================
-   PROJECT CARDS
-   ============================================================ */
-.card{
-  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:40px 40px 42px;margin-bottom:22px;
-}
-.card[hidden]{display:none;}
-.card-meta{
-  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
-  font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
-  color:var(--text-3);margin-bottom:16px;
-}
-.card-meta .code{color:var(--blue);}
-.card-meta .when{margin-left:auto;letter-spacing:.05em;}
-.card h3{font-size:clamp(23px,3.2vw,32px);letter-spacing:-.03em;}
-.thesis{font-size:19px;color:var(--text-2);margin-top:14px;letter-spacing:-.014em;line-height:1.45;}
-
-.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;margin-top:34px;}
-.blk{margin-top:26px;}
-.blk:first-child{margin-top:0;}
-.blk h4{
-  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--text-3);margin-bottom:9px;
-}
-.blk p{font-size:16px;line-height:1.6;}
-.blk p + p{margin-top:12px;}
-.blk ul{margin:0;padding-left:20px;font-size:16px;line-height:1.6;}
-.blk li{margin-top:9px;}
-.blk li::marker{color:var(--text-3);}
-
-/* spec panel */
-.panel{background:var(--bg-alt);border-radius:var(--radius-sm);padding:22px 24px;}
-.panel + .panel{margin-top:16px;}
-.panel h4{
-  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--text-3);margin-bottom:12px;
-}
-.spec{width:100%;border-collapse:collapse;font-size:14px;}
-.spec td{padding:7px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline;}
-.spec tr:last-child td{border-bottom:0;}
-.spec td:first-child{color:var(--text-2);padding-right:14px;}
-.spec td:last-child{text-align:right;font-weight:500;font-variant-numeric:tabular-nums;}
-
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:28px;}
-.tag{
-  font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:980px;
-  background:var(--bg-alt);color:var(--text-2);
-}
-
-/* ============================================================
-   PUBLICATIONS
-   ============================================================ */
-.authors{
-  font-size:15px;line-height:1.6;color:var(--text-2);margin-top:14px;
-  letter-spacing:-.01em;
-}
-.authors strong{color:var(--text);font-weight:600;}
-.pub-links{
-  display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:30px;
-}
-.pub-doi{font-size:13px;color:var(--text-3);letter-spacing:-.005em;}
-
-figure{margin:16px 0 0;}
-figure img{display:block;width:100%;border-radius:var(--radius-sm);background:#fff;}
-figcaption{font-size:12.5px;line-height:1.45;color:var(--text-3);margin-top:9px;}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
-.figs figure{margin:0;}
-
-/* ============================================================
-   TIMELINE
-   ============================================================ */
-.tl{border-top:1px solid var(--line-soft);}
-.tl-row{
-  display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:baseline;
-  padding:22px 0;border-bottom:1px solid var(--line-soft);
-}
-.tl-when{font-size:14px;color:var(--text-3);font-variant-numeric:tabular-nums;}
-.tl-what{font-size:18px;font-weight:600;letter-spacing:-.02em;}
-.tl-what span{display:block;font-size:15px;font-weight:400;color:var(--text-2);margin-top:4px;letter-spacing:-.01em;}
-.tl-where{font-size:14px;color:var(--text-2);text-align:right;}
-
-/* ============================================================
-   SKILLS + EDUCATION
-   ============================================================ */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
-.srow{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line-soft);font-size:16px;}
-.srow:first-of-type{border-top:0;padding-top:0;}
-.srow dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding-top:4px;}
-.srow dd{margin:0;}
-.edu{padding:16px 0;border-top:1px solid var(--line-soft);}
-.edu:first-of-type{border-top:0;padding-top:0;}
-.edu b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;}
-.edu span{display:block;font-size:16px;color:var(--text-2);margin-top:3px;}
-.edu em{display:block;font-style:normal;font-size:14px;color:var(--text-3);margin-top:5px;}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
-.chips span{font-size:12.5px;padding:5px 11px;border-radius:980px;background:var(--blue-soft);color:var(--blue);}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer{padding:56px 24px;border-top:1px solid var(--line-soft);}
-.foot{max-width:var(--page);margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:baseline;}
-.foot .who{font-size:14px;font-weight:600;}
-.foot a{font-size:14px;}
-.foot .rights{margin-left:auto;font-size:13px;color:var(--text-3);}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width:860px){
-  .band{padding:64px 20px;}
-  .hero{padding:64px 20px 52px;}
-  .cols{grid-template-columns:1fr;gap:30px;}
-  .two{grid-template-columns:1fr;}
-  .card{padding:28px 24px 30px;}
-  .stats{grid-template-columns:1fr 1fr;gap:34px 20px;}
-  .tl-row{grid-template-columns:1fr;gap:5px;}
-  .tl-where{text-align:left;}
-  .card-meta .when{margin-left:0;width:100%;}
-}
-@media (max-width:520px){
-  .figs{grid-template-columns:1fr;}
-}
-
-/* keep anchor jumps clear of the sticky nav */
-section[id], .gallery{ scroll-margin-top:68px; }
-
-/* ---------- collapsible photo galleries ---------- */
-.gallery{ margin-top:30px; }
-.gallery summary{
-  list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:10px;
-  padding:11px 22px; border-radius:980px; border:1px solid var(--line);
-  font-size:15px; font-weight:500; color:var(--text);
-  transition:background .18s, border-color .18s;
-}
-.gallery summary::-webkit-details-marker{ display:none; }
-.gallery summary:hover{ background:var(--card); border-color:var(--text-3); }
-.gallery summary:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
-.gallery summary .count{ color:var(--text-3); }
-.gallery summary .chev{ transition:transform .2s; }
-.gallery[open] summary .chev{ transform:rotate(180deg); }
-.gallery[open] summary{ margin-bottom:24px; }
-.gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.gal-grid figure{ margin:0; }
-.shot{
-  display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in;
-  border-radius:var(--radius-sm); overflow:hidden;
-}
-.shot img{
-  display:block; width:100%; aspect-ratio:4/3; object-fit:cover;
-  border-radius:var(--radius-sm); transition:transform .3s ease;
-}
-.shot:hover img{ transform:scale(1.03); }
-.shot:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
-.gal-grid figcaption{ font-size:13px; line-height:1.45; color:var(--text-3); margin-top:9px; }
-
-/* ---------- lightbox ---------- */
-.lb{
-  position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.92);
-  display:none; align-items:center; justify-content:center; padding:56px 28px 76px;
-}
-.lb.on{ display:flex; }
-.lb img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; }
-.lb-cap{
-  position:absolute; bottom:24px; left:0; right:0; text-align:center;
-  color:#f5f5f7; font-size:14px; line-height:1.5; padding:0 28px;
-}
-.lb-close{
-  position:absolute; top:16px; right:20px; width:40px; height:40px;
-  background:none; border:0; color:#f5f5f7; font-size:30px; line-height:1; cursor:pointer;
-}
-.lb-close:hover{ opacity:.7; }
-@media (max-width:860px){ .gal-grid{ grid-template-columns:1fr 1fr; } }
-@media (max-width:520px){ .gal-grid{ grid-template-columns:1fr; } }
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js"></script>
 </head>
 <body>
-<!-- ================= NAV ================= -->
-<nav class="nav">
-  <div class="nav-in">
-    <a class="nav-name" href="#top">Isaac M. Morel Lopez</a>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#publications">Publications</a>
-      <a href="#conferences">Conferences</a>
-      <a href="#background">Background</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to the work</a>
+<div id="top-mark"></div>
 
-<!-- ================= HERO ================= -->
-<header class="hero" id="top">
-  <div class="page">
-    <div class="eyebrow">Mechanical Engineering &middot; CCNY 2027</div>
-    <h1>Isaac M. Morel&nbsp;Lopez</h1>
-    <div class="role">Design, simulation, and the check that they agree.</div>
-    <p class="lede">Senior mechanical engineering student at the Grove School of Engineering. I take a design from CAD through hand calculation and simulation, then reconcile the two, across CFD, structural FEA and fatigue, thermal systems, and Arduino-based mechatronics.</p>
-    <div class="cta">
-      <a class="btn btn-solid" href="mailto:isalopez182218@gmail.com">Get in touch</a>
-      <a class="btn btn-ghost" href="#projects">See the work</a>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gd-pos" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5"/><path d="M9 0v18M0 9h18"/></symbol>
+  <symbol id="gd-flat" viewBox="0 0 18 18"><path d="M5 4h12l-4 10H1z"/></symbol>
+  <symbol id="gd-perp" viewBox="0 0 18 18"><path d="M9 2v13M1 15h16"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#main">Isaac M. Morel Lopez</a>
+    <button class="button quiet nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#capstone">Capstone</a>
+      <a href="#manufacturing">Manufacturing</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#background">Background</a>
+      <a class="button" href="mailto:isalopez182218@gmail.com">Email me</a>
+    </nav>
   </div>
 </header>
 
-<!-- ================= STATS ================= -->
-<section class="band grey">
-  <div class="page stats">
-    <div class="stat"><b>5</b><span>CFD runs on a validated NACA 2412 mesh</span></div>
-    <div class="stat"><b>2 yr</b><span>NSF- and NOAA-funded subway heat research</span></div>
-    <div class="stat"><b>30</b><span>student employees on the payroll I audited</span></div>
-    <div class="stat"><b>152 lb</b><span>held by a bridge designed to hold 150</span></div>
+<main id="main">
+
+<!-- ==================== Opening ==================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div>
+        <h1>Isaac M. Morel&nbsp;Lopez</h1>
+        <p class="statement">I design mechanical parts, plan how they get made, and check the numbers behind them.</p>
+      </div>
+      <div>
+        <p>Senior mechanical engineering student at the City College of New York, graduating June 2027. This semester I designed, printed and wired a cable-stripping machine for a project sponsored by General Dynamics Mission Systems.</p>
+        <div class="actions">
+          <a class="button" href="#capstone">See the machine</a>
+          <a class="button quiet" href="https://www.linkedin.com/in/isaac-morel-25551a249/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="strip" data-set>
+      <figure style="--r:.744"><a class="shot" href="images/aplp/ring-hero.jpg"><img src="images/w/aplp-ring-hero-960.webp" srcset="images/w/aplp-ring-hero-480.webp 480w, images/w/aplp-ring-hero-960.webp 960w" sizes="(max-width: 40rem) 92vw, 20rem" width="960" height="1290" alt="Orange split ring gear with brass heat-set inserts, standing on a table" fetchpriority="high"></a><figcaption>Split ring gear with brass heat-set inserts</figcaption></figure>
+      <figure style="--r:1.119"><a class="shot" href="images/aplp/rig-ring.jpg"><img src="images/w/aplp-rig-ring-960.webp" srcset="images/w/aplp-rig-ring-480.webp 480w, images/w/aplp-rig-ring-960.webp 960w, images/w/aplp-rig-ring-1500.webp 1500w" sizes="(max-width: 40rem) 46vw, 29rem" width="1500" height="1340" alt="Bench rig with black end plates, steel rods, a lead screw, a stepper motor and the orange ring gear" fetchpriority="high"></a><figcaption>The cable stripper&rsquo;s bench rig, December 2026</figcaption></figure>
+      <figure style="--r:1.113"><a class="shot plate" href="images/cnc/chip-holder-toolpaths.jpg"><img src="images/w/cnc-chip-holder-toolpaths-960.webp" srcset="images/w/cnc-chip-holder-toolpaths-480.webp 480w, images/w/cnc-chip-holder-toolpaths-960.webp 960w, images/w/cnc-chip-holder-toolpaths-1391.webp 1391w" sizes="(max-width: 40rem) 46vw, 29rem" width="1391" height="1250" alt="CNC toolpaths in blue, yellow and green around a machined block inside its stock" fetchpriority="high"></a><figcaption>Toolpaths for a CNC-milled chip holder</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<!-- ================= PROJECTS ================= -->
-<section class="band" id="projects">
-  <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">Projects</h2>
-      <p class="sec-sub">Every project below is documented with the numbers that came out of it. Where a simulation was run, there is a hand calculation next to it. The point of the work was to make the two agree, and to say plainly where they don't.</p>
+<!-- ==================== Capstone ==================== -->
+<section class="section" id="capstone">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Automated Power Line Peeler</h2>
+      <p class="lead">A clamp-on machine that strips the insulation off power cable, a job that is done by hand today. It is my senior design project.</p>
+    </div>
+    <div class="pair fill" data-set>
+      <figure><a class="shot plate" href="images/aplp/cad-v4-iso.jpg" style="--r:1.119"><img src="images/w/aplp-cad-v4-iso-960.webp" srcset="images/w/aplp-cad-v4-iso-480.webp 480w, images/w/aplp-cad-v4-iso-960.webp 960w, images/w/aplp-cad-v4-iso-1400.webp 1400w" sizes="(max-width: 40rem) 92vw, 38rem" width="1400" height="1195" alt="Fusion model of the full machine" loading="lazy" decoding="async"></a><figcaption>Designed: the full machine in Fusion, with a vise at each end.</figcaption></figure>
+      <figure><a class="shot" href="images/aplp/rig-housing.jpg" style="--r:1.119"><img src="images/w/aplp-rig-housing-960.webp" srcset="images/w/aplp-rig-housing-480.webp 480w, images/w/aplp-rig-housing-960.webp 960w, images/w/aplp-rig-housing-1500.webp 1500w" sizes="(max-width: 40rem) 92vw, 38rem" width="1500" height="1440" alt="The bench rig with the red ring housing fitted" loading="lazy" decoding="async"></a><figcaption>Built: the bench rig, with the ring housing fitted.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>My work</dt><dd>CAD, gear and feed design, 3D printing, electronics, firmware and calculations</dd></div>
+      <div><dt>Project</dt><dd>ME 473 Senior Design, six students, advised by Prof. Ali Sadegh, sponsored by General Dynamics Mission Systems</dd></div>
+      <div><dt>Requirement</dt><dd>Cable from 3/4 to 2 in, up to 1/2 in of insulation over 6 in, inside 6 &times; 6 &times; 12 in, 20 lb and 500 W</dd></div>
+      <div><dt>Status</dt><dd>Bench rig assembled in December 2026. Cutting trials on the rig come next, in spring 2027.</dd></div>
+    </dl>
+
+    <div class="chapter split">
+      <div class="text">
+        <h3>How it works</h3>
+        <p>A C-shaped ring gear drops over the cable through its open side. Two belt-linked pinions drive it, spaced so that one is always in mesh while the gap passes the other.</p>
+        <p>A carbide insert rides on the ring. As the ring turns, a lead screw feeds the carriage 0.4 mm per turn, so the insulation comes off as one long strip.</p>
+        <p>A tolerance check showed that setting depth from the frame would leave the wall off by 0.15 to 0.25 mm, and the target was 0.127 mm. So a small wheel now rides on the cable next to the insert and sets the depth from the cable itself.</p>
+        <table class="spec"><caption>Bench rig</caption><tbody>
+          <tr><td>Ring gear</td><td>72 teeth, open on one side</td></tr>
+          <tr><td>Drive</td><td>Two 14-tooth pinions, 5.14:1, GT2 belt</td></tr>
+          <tr><td>Feed</td><td>NEMA 17, Tr8&times;2 lead screw, &Oslash;12 mm rods</td></tr>
+          <tr><td>Control</td><td>ESP32, BTS7960 and DRV8825 drivers</td></tr>
+        </tbody></table>
+      </div>
+      <div class="media" data-set>
+        <figure><a class="shot" href="images/aplp/ring-carrier.jpg"><img src="images/w/aplp-ring-carrier-960.webp" srcset="images/w/aplp-ring-carrier-480.webp 480w, images/w/aplp-ring-carrier-960.webp 960w, images/w/aplp-ring-carrier-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 44rem" width="1400" height="1500" alt="Ring gear on its carrier plate with V-groove rollers and linear bearings" loading="lazy" decoding="async"></a><figcaption>The ring on its carrier. V-groove rollers hold it on center; the black housings are linear bearings.</figcaption></figure>
+      </div>
     </div>
 
+    <div class="chapter split flip">
+      <div class="text">
+        <h3>What the numbers changed</h3>
+        <p>I checked every load path by calculation. The mechanics had margin almost everywhere. Two results were bad news, and both changed the design.</p>
+        <p>The first was the depth error above. The second was time: a full strip takes about 23 kJ of cutting energy, and the first ring motor delivers roughly 1.1 W to the ring, which means hours per cable. A faster ring at 300 rpm brings the estimate down to 12 to 25 minutes, so the full machine needs one.</p>
+        <p class="note">Cutting force here is a textbook value for polyethylene. The first cutting trial will replace it with a measured one.</p>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Calculated</th><th scope="col" class="num">Limit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ring torque</th><td class="num">0.20 N&middot;m</td><td class="num">0.51 N&middot;m</td></tr>
+            <tr><th scope="row">Gear root stress, running</th><td class="num">0.7 MPa</td><td class="num">10 MPa</td></tr>
+            <tr><th scope="row">Belt load per tooth</th><td class="num">2.1 N</td><td class="num">6.2 N</td></tr>
+            <tr><th scope="row">Lead screw torque</th><td class="num">64 N&middot;mm</td><td class="num">160 N&middot;mm</td></tr>
+            <tr><th scope="row">Power, typical and peak</th><td class="num">109 W, 206 W</td><td class="num">500 W</td></tr>
+            <tr><th scope="row">Remaining wall, depth set from the frame</th><td class="num">0.15 to 0.25 mm</td><td class="num">0.127 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chapter split">
+      <div class="text">
+        <h3>Electronics and firmware</h3>
+        <p>An ESP32 runs two channels: an H-bridge for the ring motor and a stepper driver for the feed. It takes short typed commands over USB, ramps the ring up gently, stops the carriage at its travel limits, and ties the feed to ring speed during a cut.</p>
+        <p>I brought up each motor on its own before the two shared a board, and simulated the firmware on a PC before its first run on hardware.</p>
+        <div class="actions"><a class="button quiet" href="https://isalopez182218-boop.github.io/APLP-capstone-/">Read the full project record</a></div>
+      </div>
+      <div class="pair fill" data-set>
+        <figure><a class="shot" href="images/aplp/esp32-stepper-board.jpg" style="--r:.85"><img src="images/w/aplp-esp32-stepper-board-960.webp" srcset="images/w/aplp-esp32-stepper-board-480.webp 480w, images/w/aplp-esp32-stepper-board-960.webp 960w, images/w/aplp-esp32-stepper-board-1193.webp 1193w" sizes="(max-width: 40rem) 92vw, 22rem" width="1193" height="1400" alt="ESP32 on a breadboard wired to a stepper driver and NEMA 17 motors" loading="lazy" decoding="async"></a><figcaption>Feed motor and stepper driver wired to the ESP32.</figcaption></figure>
+        <figure><a class="shot" href="images/aplp/ring-test-lab.jpg" style="--r:.85"><img src="images/w/aplp-ring-test-lab-960.webp" srcset="images/w/aplp-ring-test-lab-480.webp 480w, images/w/aplp-ring-test-lab-960.webp 960w, images/w/aplp-ring-test-lab-1194.webp 1194w" sizes="(max-width: 40rem) 92vw, 22rem" width="1194" height="1400" alt="Motor driver and gearmotor on a bench power supply" loading="lazy" decoding="async"></a><figcaption>Ring motor on its driver at 12 V.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="build">
+      <h3>The build in 41 pictures</h3>
+      <div class="build-row"><h4>Model <span>Autodesk Fusion</span></h4>
+          <div class="thumbs" data-set>
+            <a class="shot plate" href="images/aplp/cad-v4-iso.jpg" data-caption="Full machine, Fusion model v4, November 2026."><img src="images/w/aplp-cad-v4-iso-960.webp" srcset="images/w/aplp-cad-v4-iso-480.webp 480w, images/w/aplp-cad-v4-iso-960.webp 960w, images/w/aplp-cad-v4-iso-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1195" alt="Fusion model of the full machine: frame, two rods, carriage and split ring gear" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-v4-side.jpg" data-caption="Side view. The carriage travels between the two end plates."><img src="images/w/aplp-cad-v4-side-960.webp" srcset="images/w/aplp-cad-v4-side-480.webp 480w, images/w/aplp-cad-v4-side-960.webp 960w, images/w/aplp-cad-v4-side-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="716" alt="Side view of the machine model" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-v4-ring-rear.jpg" data-caption="Back of the carriage: belt drive to both pinions."><img src="images/w/aplp-cad-v4-ring-rear-960.webp" srcset="images/w/aplp-cad-v4-ring-rear-480.webp 480w, images/w/aplp-cad-v4-ring-rear-960.webp 960w, images/w/aplp-cad-v4-ring-rear-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="934" alt="Rear of the carriage showing the belt, pulleys and motor" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-mech7-front.jpg" data-caption="Cutting head, front view. Two spring rollers press the cable up against the follower shoe."><img src="images/w/aplp-cad-mech7-front-924.webp" srcset="images/w/aplp-cad-mech7-front-480.webp 480w, images/w/aplp-cad-mech7-front-924.webp 924w" sizes="(max-width: 40rem) 30vw, 10rem" width="924" height="819" alt="Front view of the cutting head with one insert station and two roller stations" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-mech7-iso.jpg" data-caption="Cutting head on the ring, closed on a 29.5 mm practice cable."><img src="images/w/aplp-cad-mech7-iso-960.webp" srcset="images/w/aplp-cad-mech7-iso-480.webp 480w, images/w/aplp-cad-mech7-iso-960.webp 960w, images/w/aplp-cad-mech7-iso-1184.webp 1184w" sizes="(max-width: 40rem) 30vw, 10rem" width="1184" height="960" alt="Cutting head on the ring gear around a cable" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-insert-station.jpg" data-caption="Insert station: linear rail, constant-force spring and carbide insert."><img src="images/w/aplp-cad-insert-station-960.webp" srcset="images/w/aplp-cad-insert-station-480.webp 480w, images/w/aplp-cad-insert-station-960.webp 960w, images/w/aplp-cad-insert-station-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Close-up of the insert station with its linear rail and spring spool" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-insert-on-ring.jpg" data-caption="An earlier insert module on the same ring."><img src="images/w/aplp-cad-insert-on-ring-960.webp" srcset="images/w/aplp-cad-insert-on-ring-480.webp 480w, images/w/aplp-cad-insert-on-ring-960.webp 960w, images/w/aplp-cad-insert-on-ring-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="963" alt="An earlier insert module mounted on the ring gear" loading="lazy" decoding="async"></a>
+          </div>
+      </div>
+      <div class="build-row"><h4>Printed parts <span>Bambu Lab P2S</span></h4>
+          <div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/ring-inserts.jpg" data-caption="The 72-tooth ring with brass heat-set inserts for the tool stations."><img src="images/w/aplp-ring-inserts-960.webp" srcset="images/w/aplp-ring-inserts-480.webp 480w, images/w/aplp-ring-inserts-960.webp 960w, images/w/aplp-ring-inserts-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Orange split ring gear with brass heat-set inserts" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-carrier.jpg" data-caption="Ring on its carrier: V-groove rollers hold the rib, linear bearings ride the rods."><img src="images/w/aplp-ring-carrier-960.webp" srcset="images/w/aplp-ring-carrier-480.webp 480w, images/w/aplp-ring-carrier-960.webp 960w, images/w/aplp-ring-carrier-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1500" alt="Ring gear standing on its carrier plate with V-groove rollers and linear bearings" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-pinions.jpg" data-caption="Motion test on two pinions. One stays in mesh while the gap passes the other."><img src="images/w/aplp-ring-pinions-960.webp" srcset="images/w/aplp-ring-pinions-480.webp 480w, images/w/aplp-ring-pinions-960.webp 960w, images/w/aplp-ring-pinions-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1120" alt="Ring gear engaged with two pinions during a motion test" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-ring-plate.jpg" data-caption="Laying out the drive motor, pulleys and pinion bearings on the ring plate."><img src="images/w/aplp-proto-ring-plate-960.webp" srcset="images/w/aplp-proto-ring-plate-480.webp 480w, images/w/aplp-proto-ring-plate-960.webp 960w, images/w/aplp-proto-ring-plate-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1236" alt="Ring plate laid flat with motor, belt pulleys and bearings" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-printed-ring.jpg" data-caption="Printed ring, pinions and an early frame part."><img src="images/w/aplp-mfg-printed-ring-960.webp" srcset="images/w/aplp-mfg-printed-ring-480.webp 480w, images/w/aplp-mfg-printed-ring-960.webp 960w, images/w/aplp-mfg-printed-ring-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Printed ring gear, pinions and a blue frame part on a table" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-frame-plates.jpg" data-caption="End plates set out at their spacing."><img src="images/w/aplp-mfg-frame-plates-960.webp" srcset="images/w/aplp-mfg-frame-plates-480.webp 480w, images/w/aplp-mfg-frame-plates-960.webp 960w, images/w/aplp-mfg-frame-plates-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Two blue printed end plates against a steel rule" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-frame-rods.jpg" data-caption="Checking rod length against the end plate."><img src="images/w/aplp-mfg-frame-rods-960.webp" srcset="images/w/aplp-mfg-frame-rods-480.webp 480w, images/w/aplp-mfg-frame-rods-960.webp 960w, images/w/aplp-mfg-frame-rods-1050.webp 1050w" sizes="(max-width: 40rem) 30vw, 10rem" width="1050" height="1400" alt="Steel rods laid next to an end plate and a tape measure" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/legacy-gearbox.jpg" data-caption="An all-gear drive housing, printed before the belt drive replaced it."><img src="images/w/aplp-legacy-gearbox-960.webp" srcset="images/w/aplp-legacy-gearbox-480.webp 480w, images/w/aplp-legacy-gearbox-960.webp 960w, images/w/aplp-legacy-gearbox-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1082" alt="Red printed housing holding an orange ring and idler gears" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/legacy-ring-gear.jpg" data-caption="An early ring, before the V-rib and roller support."><img src="images/w/aplp-legacy-ring-gear-960.webp" srcset="images/w/aplp-legacy-ring-gear-480.webp 480w, images/w/aplp-legacy-ring-gear-960.webp 960w, images/w/aplp-legacy-ring-gear-1050.webp 1050w" sizes="(max-width: 40rem) 30vw, 10rem" width="1050" height="1400" alt="An early split ring gear standing upright" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-printing.jpg" data-caption="A ring plate that came off the bed in its first layers."><img src="images/w/aplp-mfg-printing-960.webp" srcset="images/w/aplp-mfg-printing-480.webp 480w, images/w/aplp-mfg-printing-960.webp 960w, images/w/aplp-mfg-printing-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1382" alt="A failed first layer in green filament on the printer bed" loading="lazy" decoding="async"></a>
+          </div>
+      </div>
+      <div class="build-row"><h4>Assembly <span>Frame, feed and ring</span></h4>
+          <div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/rig-ring.jpg" data-caption="The rig with ring, rods, lead screw and feed motor in place."><img src="images/w/aplp-rig-ring-960.webp" srcset="images/w/aplp-rig-ring-480.webp 480w, images/w/aplp-rig-ring-960.webp 960w, images/w/aplp-rig-ring-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1340" alt="Bench rig with steel rods, lead screw, stepper motor and split ring gear" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-housing.jpg" data-caption="The same rig with the ring housing fitted."><img src="images/w/aplp-rig-housing-960.webp" srcset="images/w/aplp-rig-housing-480.webp 480w, images/w/aplp-rig-housing-960.webp 960w, images/w/aplp-rig-housing-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1440" alt="Bench rig with the red ring housing fitted over the gear" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-vise.jpg" data-caption="End view: the V-jaw vise that will hold the cable."><img src="images/w/aplp-rig-vise-960.webp" srcset="images/w/aplp-rig-vise-480.webp 480w, images/w/aplp-rig-vise-960.webp 960w, images/w/aplp-rig-vise-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1320" alt="End view of the rig showing the V-jaw vise" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-lab.jpg" data-caption="Driving the lead screw from a gearmotor on the lab bench."><img src="images/w/aplp-rig-lab-960.webp" srcset="images/w/aplp-rig-lab-480.webp 480w, images/w/aplp-rig-lab-960.webp 960w, images/w/aplp-rig-lab-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1520" alt="Carrier plate on the frame with a gearmotor coupled to the lead screw" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-plate-screw.jpg" data-caption="Carrier plate on its rods, with the lead screw and brass nut fitted."><img src="images/w/aplp-rig-plate-screw-960.webp" srcset="images/w/aplp-rig-plate-screw-480.webp 480w, images/w/aplp-rig-plate-screw-960.webp 960w, images/w/aplp-rig-plate-screw-1460.webp 1460w" sizes="(max-width: 40rem) 30vw, 10rem" width="1460" height="1100" alt="Carrier plate on two rods with the lead screw and brass nut" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-lead-screw.jpg" data-caption="Ring module on the rods, feed side finished."><img src="images/w/aplp-rig-lead-screw-917.webp" srcset="images/w/aplp-rig-lead-screw-480.webp 480w, images/w/aplp-rig-lead-screw-917.webp 917w" sizes="(max-width: 40rem) 30vw, 10rem" width="917" height="476" alt="Rig seen from above with the ring module and lead screw" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-assembled.jpg" data-caption="Bench prototype with the controller boards on top."><img src="images/w/aplp-proto-assembled-960.webp" srcset="images/w/aplp-proto-assembled-480.webp 480w, images/w/aplp-proto-assembled-960.webp 960w, images/w/aplp-proto-assembled-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Bench prototype with controller boards on top" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-side.jpg" data-caption="Side view: feed stepper, lead screw and V-block cable holders."><img src="images/w/aplp-proto-side-960.webp" srcset="images/w/aplp-proto-side-480.webp 480w, images/w/aplp-proto-side-960.webp 960w, images/w/aplp-proto-side-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Side view of the bench prototype" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-frame-ring.jpg" data-caption="First fit of the feed stepper on the end plate."><img src="images/w/aplp-proto-frame-ring-960.webp" srcset="images/w/aplp-proto-frame-ring-480.webp 480w, images/w/aplp-proto-frame-ring-960.webp 960w, images/w/aplp-proto-frame-ring-1346.webp 1346w" sizes="(max-width: 40rem) 30vw, 10rem" width="1346" height="1400" alt="Frame and ring with the stepper fitted at one end" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-ring-rods.jpg" data-caption="Carrier on its linear bearings before the drive was added."><img src="images/w/aplp-proto-ring-rods-960.webp" srcset="images/w/aplp-proto-ring-rods-480.webp 480w, images/w/aplp-proto-ring-rods-960.webp 960w, images/w/aplp-proto-ring-rods-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Carrier plate on two steel rods between black end plates" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-stepper.jpg" data-caption="Feed stepper in its printed mount."><img src="images/w/aplp-elec-stepper-960.webp" srcset="images/w/aplp-elec-stepper-480.webp 480w, images/w/aplp-elec-stepper-960.webp 960w, images/w/aplp-elec-stepper-1312.webp 1312w" sizes="(max-width: 40rem) 30vw, 10rem" width="1312" height="1400" alt="Stepper motor in its printed end-plate mount" loading="lazy" decoding="async"></a>
+          </div>
+      </div>
+      <div class="build-row"><h4>Electronics <span>Power, drivers, control</span></h4>
+          <div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/esp32-stepper-board.jpg" data-caption="ESP32 and stepper driver wired to the feed motor."><img src="images/w/aplp-esp32-stepper-board-960.webp" srcset="images/w/aplp-esp32-stepper-board-480.webp 480w, images/w/aplp-esp32-stepper-board-960.webp 960w, images/w/aplp-esp32-stepper-board-1193.webp 1193w" sizes="(max-width: 40rem) 30vw, 10rem" width="1193" height="1400" alt="ESP32, stepper driver and two NEMA 17 motors on a bench" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/lab-wiring.jpg" data-caption="Feed-axis bring-up in the lab."><img src="images/w/aplp-lab-wiring-960.webp" srcset="images/w/aplp-lab-wiring-480.webp 480w, images/w/aplp-lab-wiring-960.webp 960w, images/w/aplp-lab-wiring-1105.webp 1105w" sizes="(max-width: 40rem) 30vw, 10rem" width="1105" height="1400" alt="Breadboard, stepper driver and NEMA 17 motor in the lab" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/esp32-breadboard.jpg" data-caption="Controller and driver harness, ready to move to the rig."><img src="images/w/aplp-esp32-breadboard-960.webp" srcset="images/w/aplp-esp32-breadboard-480.webp 480w, images/w/aplp-esp32-breadboard-960.webp 960w, images/w/aplp-esp32-breadboard-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="ESP32 on a breadboard with the driver harness" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-test-lab.jpg" data-caption="Ring motor on the BTS7960 driver at 12 V, current-limited to 1.5 A."><img src="images/w/aplp-ring-test-lab-960.webp" srcset="images/w/aplp-ring-test-lab-480.webp 480w, images/w/aplp-ring-test-lab-960.webp 960w, images/w/aplp-ring-test-lab-1194.webp 1194w" sizes="(max-width: 40rem) 30vw, 10rem" width="1194" height="1400" alt="BTS7960 driver and gearmotor on a bench supply reading 12 volts" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-test-home.jpg" data-caption="First ring motor test: ESP32, BTS7960 driver and gearmotor."><img src="images/w/aplp-ring-test-home-960.webp" srcset="images/w/aplp-ring-test-home-480.webp 480w, images/w/aplp-ring-test-home-960.webp 960w, images/w/aplp-ring-test-home-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="746" alt="Power supply, ESP32, BTS7960 driver and gearmotor" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/bts7960-terminals.jpg" data-caption="Motor power enters at the screw terminals, never through the breadboard."><img src="images/w/aplp-bts7960-terminals-960.webp" srcset="images/w/aplp-bts7960-terminals-480.webp 480w, images/w/aplp-bts7960-terminals-960.webp 960w, images/w/aplp-bts7960-terminals-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="788" alt="Screw terminals on the motor driver" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-terminals.jpg" data-caption="Power supply terminals: mains on the right, motor power on the left."><img src="images/w/aplp-psu-terminals-960.webp" srcset="images/w/aplp-psu-terminals-480.webp 480w, images/w/aplp-psu-terminals-960.webp 960w, images/w/aplp-psu-terminals-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Terminals of a metal-cased power supply" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-24v-meter.jpg" data-caption="Checking a 24 V supply before connecting anything to it: 23.93 V."><img src="images/w/aplp-psu-24v-meter-795.webp" srcset="images/w/aplp-psu-24v-meter-480.webp 480w, images/w/aplp-psu-24v-meter-795.webp 795w" sizes="(max-width: 40rem) 30vw, 10rem" width="795" height="1060" alt="Multimeter reading 23.93 volts DC" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-24v.jpg" data-caption="The 24 V supply on test leads."><img src="images/w/aplp-psu-24v-960.webp" srcset="images/w/aplp-psu-24v-480.webp 480w, images/w/aplp-psu-24v-960.webp 960w, images/w/aplp-psu-24v-1240.webp 1240w" sizes="(max-width: 40rem) 30vw, 10rem" width="1240" height="1020" alt="Small metal-cased power supply with test leads" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-driver.jpg" data-caption="DRV8825 stepper driver for the feed axis."><img src="images/w/aplp-elec-driver-960.webp" srcset="images/w/aplp-elec-driver-480.webp 480w, images/w/aplp-elec-driver-960.webp 960w, images/w/aplp-elec-driver-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1244" alt="Small stepper driver board held between two fingers" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/feed-stepper.jpg" data-caption="NEMA 17 feed motor."><img src="images/w/aplp-feed-stepper-960.webp" srcset="images/w/aplp-feed-stepper-480.webp 480w, images/w/aplp-feed-stepper-960.webp 960w, images/w/aplp-feed-stepper-1249.webp 1249w" sizes="(max-width: 40rem) 30vw, 10rem" width="1249" height="1400" alt="NEMA 17 stepper motor next to a screwdriver" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-motors.jpg" data-caption="Motors salvaged from old printers, tried before the 37 mm gearmotor was chosen."><img src="images/w/aplp-elec-motors-960.webp" srcset="images/w/aplp-elec-motors-480.webp 480w, images/w/aplp-elec-motors-960.webp 960w, images/w/aplp-elec-motors-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Three small DC motors on a workbench" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/tests-bench.jpg" data-caption="The electronics bench used to bring up the drivers."><img src="images/w/aplp-tests-bench-960.webp" srcset="images/w/aplp-tests-bench-480.webp 480w, images/w/aplp-tests-bench-960.webp 960w, images/w/aplp-tests-bench-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Electronics bench with supplies, an oscilloscope and a wired breadboard" loading="lazy" decoding="async"></a>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Manufacturing ==================== -->
+<section class="section" id="manufacturing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Manufacturing</h2>
+      <p class="lead">In fall 2026 I took manufacturing (ME 46200), trained in the machine shop as a Levy Practice Fellow, and used both on the capstone.</p>
+    </div>
+
+    <div class="split" id="cnc">
+      <div class="text">
+        <h3>CNC programming in Fusion</h3>
+        <p>For the ME 46200 final, a team of four planned production of an aluminum bottle opener on a Haas VF-2YT. I programmed and simulated the machining.</p>
+        <p>The first fixture held 30 parts and needed 34.45 in of travel on a machine that has 30. The redesign holds 24 on a 30 &times; 18 in plate, and everything fits in one load.</p>
+        <table class="spec"><tbody>
+          <tr><td>Operations and tools</td><td>96 operations, 7 tools</td></tr>
+          <tr><td>Time per load of 24</td><td>51.8 min</td></tr>
+          <tr><td>Spindle time per part</td><td>2.16 min</td></tr>
+          <tr><td>Estimated cost per part</td><td>$22.95 at 100, $7.84 at 1,000</td></tr>
+        </tbody></table>
+        <p class="note" style="margin-top:1rem">Programmed and simulated. Neither this part nor the chip holder below has been cut on a machine yet.</p>
+      </div>
+      <figure>
+        <div class="clip">
+          <video muted loop playsinline preload="none" poster="video/cam-fixture.jpg" width="1200" height="602" aria-label="Simulation of an end mill cutting pockets for 24 parts into the fixture plate"><source src="video/cam-fixture.mp4" type="video/mp4"></video>
+          <button type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0 12 6 2 12z"/></svg><span>Play</span></button>
+        </div>
+        <figcaption>My Fusion simulation of the fixture plate, sped up ten times. Blue is material still to be cut.</figcaption>
+      </figure>
+    </div>
+    <div class="pair after fill" data-set>
+      <figure><a class="shot" href="images/cnc/fusion-chip-holder.jpg" style="--r:1.686"><img src="images/w/cnc-fusion-chip-holder-960.webp" srcset="images/w/cnc-fusion-chip-holder-480.webp 480w, images/w/cnc-fusion-chip-holder-960.webp 960w, images/w/cnc-fusion-chip-holder-1384.webp 1384w" sizes="(max-width: 40rem) 92vw, 38rem" width="1384" height="821" alt="Fusion window showing toolpaths on the chip holder and a total machining time of 19 minutes 51 seconds" loading="lazy" decoding="async"></a><figcaption>Chip holder base in Fusion: nine operations, from adaptive roughing to drilling, 19 min 51 s in total. Posted to G-code.</figcaption></figure>
+      <figure><a class="shot" href="images/cnc/fusion-fixture.jpg" style="--r:1.686"><img src="images/w/cnc-fusion-fixture-960.webp" srcset="images/w/cnc-fusion-fixture-480.webp 480w, images/w/cnc-fusion-fixture-960.webp 960w, images/w/cnc-fusion-fixture-1384.webp 1384w" sizes="(max-width: 40rem) 92vw, 38rem" width="1384" height="821" alt="Fusion window showing the fixture plate loaded with 24 bottle openers" loading="lazy" decoding="async"></a><figcaption>The 24-station fixture in Fusion, loaded with parts.</figcaption></figure>
+    </div>
+
+    <div class="chapter split" id="gdt">
+      <div class="text">
+        <h3>GD&amp;T and tolerance stacks</h3>
+        <p>I toleranced the capstone&rsquo;s cutting head to ASME Y14.5-2018. These are the callouts for the frame that carries the insert.</p>
+        <p>It locates on a face, a dowel hole and a slot. The slot started as a second round hole. With printed hole positions, two round holes and two dowels fight each other, so the part binds or rocks when it is mounted.</p>
+      </div>
+      <div class="scroll-x">
+        <table class="gdt">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Datum</th><th scope="col">Control, mm</th><th scope="col">Finishing step</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Ring-side face</th><td class="datum"><span>A</span></td><td><span class="fcf" role="img" aria-label="Flatness 0.1"><span><svg aria-hidden="true"><use href="#gd-flat"/></svg></span><span>0.1</span></span></td><td>Sanded on glass, 240 grit</td></tr>
+              <tr><th scope="row">Dowel hole, Ø4.0 H7</th><td class="datum"><span>B</span></td><td><span class="fcf" role="img" aria-label="Position diameter 0.1 at maximum material condition, datum A"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>Ø0.1<span class="mmc">M</span></span><span>A</span></span></td><td>Reamed</td></tr>
+              <tr><th scope="row">Dowel slot, 4.0 +0.10/0 wide</th><td class="datum"><span>C</span></td><td><span class="fcf" role="img" aria-label="Position 0.1 at maximum material condition, datums A and B"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>0.1<span class="mmc">M</span></span><span>A</span><span>B</span></span></td><td>Filed to a Ø4 gauge pin</td></tr>
+              <tr><th scope="row">Four M4 clearance holes, Ø4.5</th><td class="datum"></td><td><span class="fcf" role="img" aria-label="Position diameter 0.3 at maximum material condition, datums A, B and C"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>Ø0.3<span class="mmc">M</span></span><span>A</span><span>B</span><span>C</span></span></td><td>As printed</td></tr>
+              <tr><th scope="row">Linear rail seat</th><td class="datum"><span>D</span></td><td><span class="fcf-stack"><span class="fcf" role="img" aria-label="Perpendicularity 0.2, datum A"><span><svg aria-hidden="true"><use href="#gd-perp"/></svg></span><span>0.2</span><span>A</span></span><span class="fcf" role="img" aria-label="Flatness 0.1"><span><svg aria-hidden="true"><use href="#gd-flat"/></svg></span><span>0.1</span></span></span></td><td>Sanding block</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="split after">
+      <figure>
+        <a class="shot plate" href="images/aplp/cad-insert-station.jpg"><img src="images/w/aplp-cad-insert-station-960.webp" srcset="images/w/aplp-cad-insert-station-480.webp 480w, images/w/aplp-cad-insert-station-960.webp 960w, images/w/aplp-cad-insert-station-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 44rem" width="1400" height="1050" alt="Model of the insert station with its rail, spring spool and insert" loading="lazy" decoding="async"></a>
+        <figcaption>The insert station those callouts belong to.</figcaption>
+      </figure>
+      <div class="stack-chart">
+        <div class="stack-plot">
+          <div class="stack-bar" style="width:70.4%"><button type="button" class="key" style="flex:77 0 0" aria-label="Jacket flexing under the follower shoe, plus or minus 0.0077 millimetres"></button><button type="button" class="key" style="flex:75 0 0" aria-label="Shoe bearing runout, plus or minus 0.0075 millimetres"></button><button type="button" class="seg" style="flex:50 0 0" aria-label="Cable diameter change between shoe and edge, plus or minus 0.0050 millimetres"></button><button type="button" class="seg" style="flex:50 0 0" aria-label="Depth screw lock-nut slip, plus or minus 0.0050 millimetres"></button><button type="button" class="seg" style="flex:40 0 0" aria-label="Thermal growth of the printed body, plus or minus 0.0040 millimetres"></button><button type="button" class="seg" style="flex:30 0 0" aria-label="Stop screw seating, plus or minus 0.0030 millimetres"></button><button type="button" class="seg" style="flex:20 0 0" aria-label="Linear rail play, plus or minus 0.0020 millimetres"></button><button type="button" class="seg" style="flex:10 0 0" aria-label="Ledge bending, plus or minus 0.0010 millimetres"></button></div>
+          <div class="stack-mark" style="left:28%"><span>Statistical<br>&plusmn;0.014</span></div>
+          <div class="stack-mark" style="left:70.4%"><span>Worst case<br>&plusmn;0.035</span></div>
+          <div class="stack-mark limit" style="left:100%"><span>Target<br>&plusmn;0.050</span></div>
+        </div>
+        <div class="stack-axis" aria-hidden="true"><span>0</span><span>mm</span></div>
+        <table>
+          <caption>Cut depth, error at one setting</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">&plusmn; mm</th></tr></thead>
+          <tbody>
+              <tr class="key"><td><span class="swatch"></span>Jacket flexing under the follower shoe</td><td class="num">0.0077</td></tr>
+              <tr class="key"><td><span class="swatch"></span>Shoe bearing runout</td><td class="num">0.0075</td></tr>
+              <tr><td><span class="swatch"></span>Cable diameter change between shoe and edge</td><td class="num">0.0050</td></tr>
+              <tr><td><span class="swatch"></span>Depth screw lock-nut slip</td><td class="num">0.0050</td></tr>
+              <tr><td><span class="swatch"></span>Thermal growth of the printed body</td><td class="num">0.0040</td></tr>
+              <tr><td><span class="swatch"></span>Stop screw seating</td><td class="num">0.0030</td></tr>
+              <tr><td><span class="swatch"></span>Linear rail play</td><td class="num">0.0020</td></tr>
+              <tr><td><span class="swatch"></span>Ledge bending</td><td class="num">0.0010</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:1rem">Calculated, not yet measured. The two orange terms are the ones worth improving first.</p>
+      </div>
+    </div>
+
+    <div class="chapter split" id="shop">
+      <div class="text">
+        <h3>Machine shop training</h3>
+        <p>I am a <a href="https://makerspace.ccny.cuny.edu/levy-practice-fellows#manufacturing">Levy Practice Fellow</a> on the manufacturing track, a year-long shop program at City College&rsquo;s makerspace.</p>
+        <p>The fall term ends in one part: a block that has been squared, brought to dimension, drilled and tapped on manual machines.</p>
+        <p class="note" style="margin-top:1rem">Next, in spring 2027: manual lathe, CNC mills, and a final mechanism held to 0.003 in.</p>
+      </div>
+      <ul class="plain-list">
+        <li>Manual mill: squaring stock and machining to tolerance</li>
+        <li>Drill press and tapping</li>
+        <li>Bandsaw and stock preparation</li>
+        <li>Workholding, references and setups</li>
+        <li>Cutting theory, speeds and feeds</li>
+        <li>Reading drawings and measuring parts</li>
+        <li>Shop safety</li>
+      </ul>
+    </div>
+
+    <div class="chapter split flip" id="printing">
+      <div class="text">
+        <h3>3D printing for parts that have to fit</h3>
+        <p>Nearly every structural part of the capstone is printed on a Bambu Lab P2S. Each new filament starts with a small fit coupon: a row of bearing pockets, shaft holes and a test pinion. I press the real bearings in, and the hole that fits sets the bore for every part.</p>
+        <p>Designing for the process took the cutting head from 29 stacked blocks down to 12 parts. Bought rails and bearings replaced printed slides and axles.</p>
+        <table class="spec"><tbody>
+          <tr><td>Gears</td><td>0.12 mm layers, 4 walls, 6 on pinions</td></tr>
+          <tr><td>Structure</td><td>0.20 mm layers, 4 walls, 40% gyroid</td></tr>
+          <tr><td>Materials</td><td>PLA for first fits, PETG for working parts</td></tr>
+          <tr><td>Joining</td><td>Brass heat-set inserts, M3 and M4 screws</td></tr>
+        </tbody></table>
+      </div>
+      <div class="pair fill" data-set>
+        <figure><a class="shot" href="images/aplp/legacy-gearbox.jpg" style="--r:.85"><img src="images/w/aplp-legacy-gearbox-960.webp" srcset="images/w/aplp-legacy-gearbox-480.webp 480w, images/w/aplp-legacy-gearbox-960.webp 960w, images/w/aplp-legacy-gearbox-1400.webp 1400w" sizes="(max-width: 40rem) 92vw, 22rem" width="1400" height="1082" alt="Red printed housing with an orange ring gear and idler gears" loading="lazy" decoding="async"></a><figcaption>An earlier all-gear drive, printed before the belt version replaced it.</figcaption></figure>
+        <figure><a class="shot" href="images/aplp/rig-vise.jpg" style="--r:.85"><img src="images/w/aplp-rig-vise-960.webp" srcset="images/w/aplp-rig-vise-480.webp 480w, images/w/aplp-rig-vise-960.webp 960w, images/w/aplp-rig-vise-1500.webp 1500w" sizes="(max-width: 40rem) 92vw, 22rem" width="1500" height="1320" alt="Printed frame with an orange and blue V-jaw vise" loading="lazy" decoding="async"></a><figcaption>Printed frame and V-jaw vise, with bearings pressed in.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="chapter split" id="bearings">
+      <div class="text">
+        <h3>Checking a bearing catalog</h3>
+        <p>For ME 46200 I studied how ball bearings are made, using the capstone&rsquo;s own bearings as the case. I recalculated their load ratings from the internal geometry with ISO 281 and carried the uncertainty through.</p>
+      </div>
+      <table class="spec"><tbody>
+        <tr><td>608ZZ dynamic load rating, calculated</td><td>3296 &plusmn; 28 N</td></tr>
+        <tr><td>Agreement with second-source catalogs, three bearings</td><td>within 0.2%</td></tr>
+        <tr><td>NSK ratings against the same calculation</td><td>9.6 to 10.7% higher</td></tr>
+        <tr><td>What that difference is worth in rated life</td><td>32 to 36%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Drone ==================== -->
+<section class="section" id="drone">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Drone frame by generative design</h2>
+      <p class="lead">A three-inch quadcopter frame I am building now. I set the loads and the space the frame may use, and Fusion grew the shape.</p>
+    </div>
+    <div class="pair fill" data-set>
+      <figure><a class="shot" href="images/drone/assembly-render.jpg" style="--r:1.5"><img src="images/w/drone-assembly-render-960.webp" srcset="images/w/drone-assembly-render-480.webp 480w, images/w/drone-assembly-render-960.webp 960w, images/w/drone-assembly-render-1400.webp 1400w" sizes="(max-width: 40rem) 92vw, 38rem" width="1400" height="933" alt="Drone model with red propeller and equipment volumes around a flat frame" loading="lazy" decoding="async"></a><figcaption>The setup. Red volumes must stay clear: propellers, motors, battery and wiring.</figcaption></figure>
+      <figure><a class="shot plate" href="images/drone/generated-frame.jpg" style="--r:1.5"><img src="images/w/drone-generated-frame-960.webp" srcset="images/w/drone-generated-frame-480.webp 480w, images/w/drone-generated-frame-960.webp 960w" sizes="(max-width: 40rem) 92vw, 38rem" width="1600" height="949" alt="Organic branching drone frame produced by generative design" loading="lazy" decoding="async"></a><figcaption>The result: the generated frame, 133 mm across.</figcaption></figure>
+    </div>
+    <div class="split after">
+      <div class="text">
+        <p>I wrote the base model as a parametric Python script, so motor spacing, bolt patterns and clearances can change without redrawing anything. It exports the parts to keep and the volumes to avoid as separate bodies for the study.</p>
+        <p>The frame has been printed. Photos of the build will go here as it comes together.</p>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th scope="col">Load case</th><th scope="col">Held at</th><th scope="col">Load</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full-throttle climb</th><td>Electronics mounts</td><td>4.5 N up at each motor</td></tr>
+            <tr><th scope="row">Crash, head-on</th><td>Electronics mounts</td><td>25 N back on one front arm</td></tr>
+            <tr><th scope="row">Crash, from the side</th><td>Electronics mounts</td><td>25 N sideways on one front arm</td></tr>
+            <tr><th scope="row">Landing</th><td>Motor pads</td><td>12 N down from battery and electronics</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Projects ==================== -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Analysis and design projects</h2>
+      <p class="lead">Where a simulation was run, there is a hand calculation next to it. The point was to make the two agree, and to say plainly where they don&rsquo;t.</p>
+    </div>
     <div class="filters" role="group" aria-label="Filter projects">
-      <button class="pill" data-filter="all" aria-pressed="true">All</button>
-      <button class="pill" data-filter="cfd" aria-pressed="false">CFD &amp; Thermal</button>
-      <button class="pill" data-filter="fea" aria-pressed="false">FEA &amp; Structures</button>
-      <button class="pill" data-filter="cad" aria-pressed="false">CAD &amp; Materials</button>
-      <button class="pill" data-filter="mech" aria-pressed="false">Mechatronics</button>
-      <button class="pill" data-filter="research" aria-pressed="false">Research</button>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="cfd" aria-pressed="false">CFD and thermal</button>
+      <button type="button" data-filter="fea" aria-pressed="false">FEA and structures</button>
+      <button type="button" data-filter="cad" aria-pressed="false">CAD and materials</button>
+      <button type="button" data-filter="mech" aria-pressed="false">Mechatronics</button>
     </div>
-
-    <!-- ---- CFD ---- -->
-    <article class="card" data-tags="cfd">
-      <div class="card-meta"><span class="code">ME 43600</span><span>Aero-Thermal-Fluids Laboratory</span><span class="when">Summer 2026 &middot; Individual</span></div>
-      <h3>External-flow CFD study of a NACA 2412 wing section</h3>
-      <p class="thesis">Five RANS simulations of the Cessna 172 wing profile, run at the aircraft's own published flight conditions rather than arbitrary speeds.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Characterize lift and drag on a rigid body in external flow, with convergence, force, pressure, velocity, and turbulence results reported for every run, on a cloud CFD account capped at ten simulations, so each setup had to be right the first time.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+    <div class="index">
+      <details class="project" id="cfd-airfoil" data-tags="cfd">
+        <summary>
+          <div><h3>External-flow CFD study of a NACA 2412 wing section</h3><p>Five RANS simulations of the Cessna 172 wing profile, run at the aircraft's own published flight conditions rather than arbitrary speeds.</p></div>
+          <span class="meta"><b>ME 43600</b>Summer 2026<br>Individual</span>
+          <span class="thumb"><img src="images/w/thumb-cfd-airfoil.webp" width="432" height="288" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Characterize lift and drag on a rigid body in external flow, with convergence, force, pressure, velocity, and turbulence results reported for every run, on a cloud CFD account capped at ten simulations, so each setup had to be right the first time.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Modeled the section in SolidWorks at c = 0.2 m, then caught an import error (normalized coordinates had come in at 1 mm chord) by measuring face area and diagonal, and corrected it with a uniform 200&times; scale.</li>
             <li>Chose k&ndash;&omega; SST over k&ndash;&epsilon; because the &omega;-equation resolves the near-wall region, which governs adverse pressure gradient and separation onset on an airfoil approaching stall.</li>
             <li>Set slip conditions on the outer domain walls: an airfoil flies in free air, so the standard no-slip road-surface example does not apply and would grow fictitious boundary layers on the domain boundary.</li>
             <li>Imposed angle of attack at the inlet so geometry and mesh stayed identical across all five runs.</li>
             <li>Validated against published two-dimensional NACA 2412 polars, then explained the disagreement instead of hiding it.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4>
-            <p>Drag coefficient fell 21% across the Reynolds sweep (0.01963 &rarr; 0.01553) while lift coefficient stayed flat, so the dimensional forces tracked V&sup2; to within 1%: lift grew from 3.37 N to 40.71 N for a 3.47&times; speed increase, against a predicted 12.0&times;. Best L/D was 15.2.</p>
-            <p>The simulated lift-curve slope (&asymp;0.013/deg) sits well below the 2-D value (&asymp;0.11/deg). That is not an error: the model is a finite wing of aspect ratio 1 with free tips, and the measured drag rise above &alpha; = 0&deg; matches the induced-drag estimate C<sub>l</sub>&sup2;/&pi;AR to the same order, confirming the three-dimensional reading.</p>
+            <div><h4>Result</h4><p>Drag coefficient fell 21% across the Reynolds sweep (0.01963 &rarr; 0.01553) while lift coefficient stayed flat, so the dimensional forces tracked V&sup2; to within 1%: lift grew from 3.37 N to 40.71 N for a 3.47&times; speed increase, against a predicted 12.0&times;. Best L/D was 15.2.</p>
+            <p>The simulated lift-curve slope (&asymp;0.013/deg) sits well below the 2-D value (&asymp;0.11/deg). That is not an error: the model is a finite wing of aspect ratio 1 with free tips, and the measured drag rise above &alpha; = 0&deg; matches the induced-drag estimate C<sub>l</sub>&sup2;/&pi;AR to the same order, confirming the three-dimensional reading.</p></div>
+            <p class="tools">Tools: SimScale, SolidWorks, RANS k&ndash;&omega; SST, Mesh convergence, Python</p>
           </div>
-          <div class="tags"><span class="tag">SimScale</span><span class="tag">SolidWorks</span><span class="tag">RANS k&ndash;&omega; SST</span><span class="tag">Mesh convergence</span><span class="tag">Python</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Run matrix &amp; results</h4>
-            <table class="spec"><tbody>
-              <tr><td>Mesh</td><td>2.8&times;10&#8310; cells</td></tr>
+          <div class="aside">
+            <table class="spec"><caption>Run matrix &amp; results</caption><tbody><tr><td>Mesh</td><td>2.8&times;10&#8310; cells</td></tr>
               <tr><td>Reynolds range</td><td>3.2&times;10&#8309;&ndash;1.1&times;10&#8310;</td></tr>
               <tr><td>C<sub>d</sub>, stall speed</td><td>0.01963</td></tr>
               <tr><td>C<sub>d</sub>, V<sub>ne</sub></td><td>0.01553</td></tr>
@@ -438,89 +419,65 @@ section[id], .gallery{ scroll-margin-top:68px; }
               <tr><td>C<sub>l</sub>, &alpha; = 10&deg;</td><td>0.35970</td></tr>
               <tr><td>Best L/D</td><td>15.20</td></tr>
               <tr><td>L/D at &alpha; = 10&deg;</td><td>4.98</td></tr>
-              <tr><td>Mach at V<sub>ne</sub></td><td>0.24</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/cfd-velocity-cruise.png" alt="Velocity magnitude contour around the NACA 2412 airfoil at cruise">
-            <figcaption>Velocity magnitude at cruise (62.8 m/s, &alpha; = 0&deg;).</figcaption>
-          </figure>
-          <div class="figs">
-            <figure><img src="images/cfd-velocity-aoa10.png" alt="Velocity contour at 10 degrees angle of attack"><figcaption>&alpha; = 10&deg;, wake thickens.</figcaption></figure>
-            <figure><img src="images/cfd-pressure-cruise.png" alt="Static pressure field at cruise"><figcaption>Static pressure, cruise.</figcaption></figure>
+              <tr><td>Mach at V<sub>ne</sub></td><td>0.24</td></tr></tbody></table>
+            <figure><a class="shot" href="images/cfd-velocity-cruise.png"><img src="images/w/cfd-velocity-cruise-960.webp" srcset="images/w/cfd-velocity-cruise-480.webp 480w, images/w/cfd-velocity-cruise-960.webp 960w, images/w/cfd-velocity-cruise-1000.webp 1000w" sizes="(max-width: 60rem) 92vw, 30rem" width="1000" height="563" alt="Velocity magnitude contour around the NACA 2412 airfoil at cruise" loading="lazy" decoding="async"></a><figcaption>Velocity magnitude at cruise (62.8 m/s, &alpha; = 0&deg;).</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/cfd-velocity-aoa10.png"><img src="images/w/cfd-velocity-aoa10-960.webp" srcset="images/w/cfd-velocity-aoa10-480.webp 480w, images/w/cfd-velocity-aoa10-960.webp 960w, images/w/cfd-velocity-aoa10-1000.webp 1000w" sizes="(max-width: 60rem) 45vw, 15rem" width="1000" height="697" alt="Velocity contour at 10 degrees angle of attack" loading="lazy" decoding="async"></a><figcaption>&alpha; = 10&deg;, wake thickens.</figcaption></figure><figure><a class="shot" href="images/cfd-pressure-cruise.png"><img src="images/w/cfd-pressure-cruise-960.webp" srcset="images/w/cfd-pressure-cruise-480.webp 480w, images/w/cfd-pressure-cruise-960.webp 960w, images/w/cfd-pressure-cruise-1000.webp 1000w" sizes="(max-width: 60rem) 45vw, 15rem" width="1000" height="645" alt="Static pressure field at cruise" loading="lazy" decoding="async"></a><figcaption>Static pressure, cruise.</figcaption></figure></div>
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- BIKE ---- -->
-    <article class="card" data-tags="fea cad">
-      <div class="card-meta"><span class="code">ME 37100</span><span>Computer-Aided Design</span><span class="when">Spring 2026 &middot; Individual</span></div>
-      <h3>Complete bicycle: design and structural validation for a 100 kg rider</h3>
-      <p class="thesis">A full bicycle modeled in SolidWorks, with every load-bearing part checked twice, once by hand and once by FEA, with the two results reconciled.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Can a junior engineer, using only undergraduate beam theory, FEA, and materials selection, deliver a bicycle that safely carries a 100 kg rider? Success meant FoS &ge; 2 against yield on every static study, a buckling load factor &ge; 4 on the fork, and FoS &gt; 1 against ultimate strength for the rim under impact.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="bicycle" data-tags="fea cad">
+        <summary>
+          <div><h3>Complete bicycle: design and structural validation for a 100 kg rider</h3><p>A full bicycle modeled in SolidWorks, with every load-bearing part checked twice, once by hand and once by FEA, with the two results reconciled.</p></div>
+          <span class="meta"><b>ME 37100</b>Spring 2026<br>Individual</span>
+          <span class="thumb"><img src="images/w/bike-assembly-480.webp" srcset="images/w/bike-assembly-480.webp 480w" sizes="9rem" width="1500" height="1066" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Can a junior engineer, using only undergraduate beam theory, FEA, and materials selection, deliver a bicycle that safely carries a 100 kg rider? Success meant FoS &ge; 2 against yield on every static study, a buckling load factor &ge; 4 on the fork, and FoS &gt; 1 against ultimate strength for the rim under impact.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Modeled frame, fork, handlebar, saddle and seatpost, drivetrain, and wheels on a real hardtail geometry (73&deg; head tube, 560 mm top tube, 980 mm wheelbase), then assembled them to confirm integration.</li>
             <li>Redesigned the frame in Ti-6Al-4V STA for fatigue performance and corrosion immunity, keeping standard alloys elsewhere.</li>
             <li>Wrote a 2-D plane-frame stiffness-matrix solver in MATLAB and ran it against the SolidWorks beam-element results to validate the FEA setup independently.</li>
             <li>Matched the study type to the physics: static for most parts, Euler buckling for the compression-dominated fork, and a 150 mm drop test for the wheel, since curb strike is what actually sizes an aluminum rim.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>Every component cleared its target. The binding case was the wheel under impact at FoS &asymp; 1.08 against ultimate tensile strength; everything else landed comfortably above the FoS &ge; 2 yield target. Hand-calculation and FEA differences stayed inside the expected 2-D-versus-3-D gap, which confirmed both the load paths and the simulation setup.</p></div>
-          <div class="tags"><span class="tag">SolidWorks 2026</span><span class="tag">SolidWorks Simulation</span><span class="tag">MATLAB</span><span class="tag">Buckling &amp; drop test</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Targets &amp; outcomes</h4>
-            <table class="spec"><tbody>
-              <tr><td>Design rider mass</td><td>100 kg</td></tr>
+            <div><h4>Result</h4><p>Every component cleared its target. The binding case was the wheel under impact at FoS &asymp; 1.08 against ultimate tensile strength; everything else landed comfortably above the FoS &ge; 2 yield target. Hand-calculation and FEA differences stayed inside the expected 2-D-versus-3-D gap, which confirmed both the load paths and the simulation setup.</p></div>
+            <p class="tools">Tools: SolidWorks 2026, SolidWorks Simulation, MATLAB, Buckling &amp; drop test</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Targets &amp; outcomes</caption><tbody><tr><td>Design rider mass</td><td>100 kg</td></tr>
               <tr><td>Frame material</td><td>Ti-6Al-4V STA</td></tr>
               <tr><td>Frame yield strength</td><td>827 MPa</td></tr>
               <tr><td>Static FoS target</td><td>&ge; 2.0</td></tr>
               <tr><td>Fork buckling target</td><td>BLF &ge; 4</td></tr>
               <tr><td>Wheel drop height</td><td>150 mm</td></tr>
-              <tr><td>Worst case (rim)</td><td>FoS 1.08</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/bike-assembly.jpg" alt="SolidWorks render of the complete bicycle assembly" loading="lazy">
-            <figcaption>The full assembly in SolidWorks 2026: frame, fork, drivetrain, wheels and cockpit, mated to confirm integration.</figcaption>
-          </figure>
-          <div class="figs">
-            <figure>
-              <img src="images/bike-frame-fea.png" alt="Finite element stress plot of the bicycle frame under rider load" loading="lazy">
-              <figcaption>Frame FEA under the 100&nbsp;kg rider load.</figcaption>
-            </figure>
-            <figure>
-              <img src="images/bike-beam-model.png" alt="MATLAB plot of the six-element beam model of the bicycle frame" loading="lazy">
-              <figcaption>The MATLAB beam model used as the independent check.</figcaption>
-            </figure>
+              <tr><td>Worst case (rim)</td><td>FoS 1.08</td></tr></tbody></table>
+            <figure><a class="shot" href="images/bike-assembly.jpg"><img src="images/w/bike-assembly-960.webp" srcset="images/w/bike-assembly-480.webp 480w, images/w/bike-assembly-960.webp 960w, images/w/bike-assembly-1500.webp 1500w" sizes="(max-width: 60rem) 92vw, 30rem" width="1500" height="1066" alt="SolidWorks render of the complete bicycle assembly" loading="lazy" decoding="async"></a><figcaption>The full assembly in SolidWorks 2026: frame, fork, drivetrain, wheels and cockpit, mated to confirm integration.</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/bike-frame-fea.png"><img src="images/w/bike-frame-fea-960.webp" srcset="images/w/bike-frame-fea-480.webp 480w, images/w/bike-frame-fea-960.webp 960w, images/w/bike-frame-fea-1500.webp 1500w" sizes="(max-width: 60rem) 45vw, 15rem" width="1500" height="927" alt="Finite element stress plot of the bicycle frame under rider load" loading="lazy" decoding="async"></a><figcaption>Frame FEA under the 100&nbsp;kg rider load.</figcaption></figure><figure><a class="shot" href="images/bike-beam-model.png"><img src="images/w/bike-beam-model-785.webp" srcset="images/w/bike-beam-model-480.webp 480w, images/w/bike-beam-model-785.webp 785w" sizes="(max-width: 60rem) 45vw, 15rem" width="785" height="626" alt="MATLAB plot of the six-element beam model of the bicycle frame" loading="lazy" decoding="async"></a><figcaption>The MATLAB beam model used as the independent check.</figcaption></figure></div>
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- JIB CRANE ---- -->
-    <article class="card" data-tags="fea">
-      <div class="card-meta"><span class="code">ME 47200</span><span>Mechanical Systems Design</span><span class="when">Spring 2026 &middot; Team of 2</span></div>
-      <h3>Cantilevered jib crane: beam, weld, and bolted moment connection</h3>
-      <p class="thesis">A 50 kN wall-mounted jib designed for ten years of service, and statically indeterminate, so the redundant reaction had to be recovered before anything could be sized.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Size a cable-supported cantilever jib to lift 50 kN through 25 fully loaded cycles a day for ten years (91,250 cycles) at a factor of safety of 1.5 against both yielding and fatigue, then design the weld and bolt group that carries it into the wall.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="jib-crane" data-tags="fea">
+        <summary>
+          <div><h3>Cantilevered jib crane: beam, weld, and bolted moment connection</h3><p>A 50 kN wall-mounted jib designed for ten years of service, and statically indeterminate, so the redundant reaction had to be recovered before anything could be sized.</p></div>
+          <span class="meta"><b>ME 47200</b>Spring 2026<br>Team of 2</span>
+          <span class="thumb"><img src="images/w/thumb-jib-crane.webp" width="432" height="288" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Size a cable-supported cantilever jib to lift 50 kN through 25 fully loaded cycles a day for ten years (91,250 cycles) at a factor of safety of 1.5 against both yielding and fatigue, then design the weld and bolt group that carries it into the wall.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Recognized the structure as statically indeterminate to degree 1, took the cable tension as the redundant, and solved it by Castigliano superposition, giving T = 87.5 kN, larger than the load itself, which forces the wall to anchor the beam <em>down</em> at 37.5 kN.</li>
             <li>Placed the load at the free end as the deliberate worst case, then found the critical section at the cable rather than at the wall.</li>
             <li>Ran the fatigue check in the finite-life regime with Marin factors, deriving the size factor through the equivalent-diameter approach for a non-rotating I-beam in bending.</li>
             <li>Checked the weld for fatigue as well as yield: a 5 mm fillet passes statically but fails fatigue at n = 1.11, so the specification went to 8 mm.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>A UB 356 &times; 171 &times; 51 section clears both checks (n<sub>y</sub> = 1.67 static, n<sub>f</sub> = 1.76 Goodman). Hand calculation and FEM agreed to 0.5% at the critical section on a mesh converged to 1.5%. A deliberate sabotage run with the cable removed produced &sigma;<sub>VM</sub> &asymp; 500 MPa and 200 mm of tip deflection, confirming the cable is doing exactly what the analysis said.</p></div>
-          <div class="tags"><span class="tag">Shigley method</span><span class="tag">Castigliano</span><span class="tag">Goodman fatigue</span><span class="tag">SolidWorks Simulation</span><span class="tag">LaTeX</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Design summary</h4>
-            <table class="spec"><tbody>
-              <tr><td>Load</td><td>50 kN</td></tr>
+            <div><h4>Result</h4><p>A UB 356 &times; 171 &times; 51 section clears both checks (n<sub>y</sub> = 1.67 static, n<sub>f</sub> = 1.76 Goodman). Hand calculation and FEM agreed to 0.5% at the critical section on a mesh converged to 1.5%. A deliberate sabotage run with the cable removed produced &sigma;<sub>VM</sub> &asymp; 500 MPa and 200 mm of tip deflection, confirming the cable is doing exactly what the analysis said.</p></div>
+            <p class="tools">Tools: Shigley method, Castigliano, Goodman fatigue, SolidWorks Simulation, LaTeX</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Design summary</caption><tbody><tr><td>Load</td><td>50 kN</td></tr>
               <tr><td>Material</td><td>AISI 1020 HR</td></tr>
               <tr><td>Design life</td><td>91,250 cycles</td></tr>
               <tr><td>Cable tension</td><td>87.5 kN</td></tr>
@@ -530,38 +487,33 @@ section[id], .gallery{ scroll-margin-top:68px; }
               <tr><td>Fatigue FoS</td><td>1.76</td></tr>
               <tr><td>Fillet weld</td><td>8 mm</td></tr>
               <tr><td>Bolts</td><td>4 &times; M20 Gr 8.8</td></tr>
-              <tr><td>Hand calc vs FEM</td><td>0.5%</td></tr>
-            </tbody></table>
+              <tr><td>Hand calc vs FEM</td><td>0.5%</td></tr></tbody></table>
+            <figure><a class="shot" href="images/jib-crane-fea.png"><img src="images/w/jib-crane-fea-960.webp" srcset="images/w/jib-crane-fea-480.webp 480w, images/w/jib-crane-fea-960.webp 960w, images/w/jib-crane-fea-1600.webp 1600w" sizes="(max-width: 60rem) 92vw, 30rem" width="1800" height="310" alt="Von Mises stress along the jib beam, peak at the cable support" loading="lazy" decoding="async"></a><figcaption>FEM von Mises along the beam. The peak sits at the cable support, not the wall, exactly where the hand calculation put it, and the section that sized the member.</figcaption></figure>
+            
           </div>
-          <figure>
-            <img src="images/jib-crane-fea.png" alt="Von Mises stress along the jib beam, peak at the cable support" loading="lazy">
-            <figcaption>FEM von Mises along the beam. The peak sits at the cable support, not the wall, exactly where the hand calculation put it, and the section that sized the member.</figcaption>
-          </figure>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- TURBINE ---- -->
-    <article class="card" data-tags="cfd">
-      <div class="card-meta"><span class="code">ME 43000</span><span>Thermal Systems Analysis &amp; Design</span><span class="when">Fall 2025 &middot; Individual</span></div>
-      <h3>Single-stage impulse turbine for a 1600 psi steam cycle</h3>
-      <p class="thesis">A zero-reaction control stage designed from Rankine cycle conditions down to blade height, then swept across nozzle angle to prove the design point was the right one.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Design the high-pressure control stage of a steam turbine for throttle conditions of 1600 psi and 1000 &deg;F at 345.7 lbm/s, extracting a 26 Btu/lbm isentropic enthalpy drop, with stage loading &psi; &lt; 3 and stage efficiency at or above 90%.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="impulse-turbine" data-tags="cfd">
+        <summary>
+          <div><h3>Single-stage impulse turbine for a 1600 psi steam cycle</h3><p>A zero-reaction control stage designed from Rankine cycle conditions down to blade height, then swept across nozzle angle to prove the design point was the right one.</p></div>
+          <span class="meta"><b>ME 43000</b>Fall 2025<br>Individual</span>
+          <span class="thumb-none"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Design the high-pressure control stage of a steam turbine for throttle conditions of 1600 psi and 1000 &deg;F at 345.7 lbm/s, extracting a 26 Btu/lbm isentropic enthalpy drop, with stage loading &psi; &lt; 3 and stage efficiency at or above 90%.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Worked a 15-step mean-line design: spouting velocity from the enthalpy drop, blade speed from the blade-speed ratio, velocity triangles at nozzle and rotor exit, then flow areas, blade height, chord, spacing, and blade count.</li>
             <li>Fixed rotational speed at 3600 rpm because the rotor couples directly to a two-pole 60 Hz generator, which, with the target blade speed, sets the mean radius rather than leaving it free.</li>
             <li>Sized blade spacing with the Zweifel criterion and carried a blade friction factor through, so the efficiency figure is an estimate rather than an ideal.</li>
             <li>Swept nozzle outlet angle from 8&deg; to 15&deg; to map the loading-versus-efficiency trade and confirm the chosen 10.5&deg; sits in the optimal band.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>The design point met every target, with a mean radius of about 1.18 ft (28.4 in mean diameter, reasonable for a high-pressure first stage) and roughly 0.8 in of blade height at mid-span. The parametric sweep showed why: below 8&deg; the loading climbs toward the stress limit, above 12&deg; the efficiency falls off.</p></div>
-          <div class="tags"><span class="tag">NIST steam tables</span><span class="tag">Velocity triangles</span><span class="tag">Zweifel criterion</span><span class="tag">MATLAB</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Stage design point</h4>
-            <table class="spec"><tbody>
-              <tr><td>Inlet pressure</td><td>1600 psi</td></tr>
+            <div><h4>Result</h4><p>The design point met every target, with a mean radius of about 1.18 ft (28.4 in mean diameter, reasonable for a high-pressure first stage) and roughly 0.8 in of blade height at mid-span. The parametric sweep showed why: below 8&deg; the loading climbs toward the stress limit, above 12&deg; the efficiency falls off.</p></div>
+            <p class="tools">Tools: NIST steam tables, Velocity triangles, Zweifel criterion, MATLAB</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Stage design point</caption><tbody><tr><td>Inlet pressure</td><td>1600 psi</td></tr>
               <tr><td>Inlet temperature</td><td>1000 &deg;F</td></tr>
               <tr><td>Mass flow</td><td>345.7 lbm/s</td></tr>
               <tr><td>Enthalpy drop</td><td>26 Btu/lbm</td></tr>
@@ -570,566 +522,348 @@ section[id], .gallery{ scroll-margin-top:68px; }
               <tr><td>Rotational speed</td><td>3600 rpm</td></tr>
               <tr><td>Mean radius</td><td>1.18 ft</td></tr>
               <tr><td>Nozzle angle &alpha;&#8322;</td><td>10.5&deg;</td></tr>
-              <tr><td>Stage efficiency</td><td>&gt; 90%</td></tr>
-            </tbody></table>
+              <tr><td>Stage efficiency</td><td>&gt; 90%</td></tr></tbody></table>
+            
+            
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- SUBWAY ---- -->
-    <article class="card" data-tags="research">
-      <div class="card-meta"><span class="code">CUNY&ndash;MTA</span><span>Research Intern, NYC College of Technology</span><span class="when">Jun 2024 &ndash; Jun 2025</span></div>
-      <h3>Monitoring heat in the New York City subway system</h3>
-      <p class="thesis">A year of field measurement across four boroughs, turned into a data pipeline and a finding that air conditioning helps far less than riders assume.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Heat waves are intensifying, and underground transit is among the most exposed infrastructure in the city, but nobody had characterized how much hotter platforms actually get, or whether stations with cooling systems were meaningfully better for riders and transit workers.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
-            <li>Collected temperature and relative humidity with sensors and thermal infrared cameras across underground stations in the Bronx, Brooklyn, Manhattan, and Queens, over multiple seasons.</li>
-            <li>Owned the data pipeline: cleaning, time alignment across stations and collection dates, and visualization in Python and MATLAB.</li>
-            <li>Learned QGIS to build spatial maps of the findings, so the pattern could be read borough by borough instead of station by station.</li>
-            <li>Coordinated line coverage and thermal-camera logistics with the student team so collection windows stayed comparable between rounds, the constraint that made the seasonal comparison valid.</li>
-          </ul></div>
-          <div class="blk"><h4>Result</h4>
-            <p>Platforms run consistently hotter and more humid than the surface. Queens and Brooklyn had the hottest platforms; the Bronx was coolest but most humid; Manhattan managed both high heat and high humidity despite having air conditioning. Cooled stations averaged 87.1 &deg;F in summer against 95.11 &deg;F elsewhere. The difference is real, but smaller than the presence of AC suggests. Thermal imagery also showed structural beams transmitting heat down onto platforms.</p>
-            <p>Presented at the American Geophysical Union meeting in Washington, D.C. and the American Meteorological Society meeting in New Orleans.</p>
-          </div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">QGIS</span><span class="tag">Thermal IR imaging</span><span class="tag">Field instrumentation</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Findings</h4>
-            <table class="spec"><tbody>
-              <tr><td>Boroughs surveyed</td><td>4</td></tr>
-              <tr><td>Fall heat index</td><td>80.18 &deg;F</td></tr>
-              <tr><td>Summer heat index</td><td>93.11 &deg;F</td></tr>
-              <tr><td>Summer, with AC</td><td>87.1 &deg;F</td></tr>
-              <tr><td>Summer, without</td><td>95.11 &deg;F</td></tr>
-              <tr><td>Hottest platforms</td><td>Queens, Brooklyn</td></tr>
-              <tr><td>Most humid</td><td>Bronx</td></tr>
-            </tbody></table>
-          </div>
-          <div class="panel"><h4>Funding</h4>
-            <table class="spec"><tbody>
-              <tr><td>NOAA CESSRST</td><td>NA16SEC4810008</td></tr>
-              <tr><td>NSF REU</td><td>AGS-2150432</td></tr>
-              <tr><td>NSF IUSE</td><td>ICER-2023174</td></tr>
-              <tr><td>Pinkerton Foundation</td><td>HIRES</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/subway-thermal.jpg" alt="Thermal infrared image of a subway platform reading about 109 degrees Fahrenheit" loading="lazy">
-            <figcaption>FLIR capture on a platform: ~109&nbsp;&deg;F at the ceiling against 85&nbsp;&deg;F at track level. The ceiling structure reads hottest, the heat path the study set out to document.</figcaption>
-          </figure>
-          <div class="figs">
-            <figure>
-              <img src="images/subway-thermal-camera.jpg" alt="Thermal camera screen showing 42 degrees Celsius on a station platform" loading="lazy">
-              <figcaption>On the camera: 42&nbsp;&deg;C at a station.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ---- BULLDOZER ---- -->
-    <article class="card" data-tags="mech cad">
-      <div class="card-meta"><span class="code">Bulldozer MK I</span><span>BMCC Engineering Internship</span><span class="when">Summer 2023 &middot; Team of 3</span></div>
-      <h3>Fully 3D-printed autonomous robot with line following and ball collection</h3>
-      <p class="thesis">A ground-up build: chassis designed in Fusion 360 and printed in PLA, sensors and servos driven by an Arduino UNO, delivered inside a fixed parts budget.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Design and build an autonomous robot that follows a black tape line, collects ping-pong balls along the route, and dumps them at the end, within imposed limits on dimensions and mode of operation, and with cost and safety treated as design constraints.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="bulldozer" data-tags="mech cad">
+        <summary>
+          <div><h3>Fully 3D-printed autonomous robot with line following and ball collection</h3><p>A ground-up build: chassis designed in Fusion 360 and printed in PLA, sensors and servos driven by an Arduino UNO, delivered inside a fixed parts budget.</p></div>
+          <span class="meta"><b>Bulldozer MK I</b>Summer 2023<br>Team of 3</span>
+          <span class="thumb"><img src="images/w/bulldozer-robot-480.webp" srcset="images/w/bulldozer-robot-480.webp 480w" sizes="9rem" width="952" height="1288" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Design and build an autonomous robot that follows a black tape line, collects ping-pong balls along the route, and dumps them at the end, within imposed limits on dimensions and mode of operation, and with cost and safety treated as design constraints.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Designed the chassis in Fusion 360 around the components it had to carry (battery pack, breadboard, servos, sensor mounts, ball hopper), then printed the whole structure in PLA.</li>
             <li>Wired IR obstacle-avoidance sensors and an IR break-beam sensor to sequence operation: the sensors decide when the robot turns, when it grabs, and when it releases.</li>
             <li>Programmed the Arduino UNO as a set of functions inside a continuous loop, so line following, collection, and dumping run as one uninterrupted routine.</li>
             <li>Iterated on the first prototype: the original chassis sat too high off the ground to pick up a ball, so the team designed and attached a front ramp.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>The robot ran the course autonomously: following the tape, curving where needed, collecting balls, and dumping them at the finish. The build came in around $185 in parts. The team named PID control for the line-following loop as the next step, since bang-bang behavior was the limit on precision.</p></div>
-          <div class="tags"><span class="tag">Fusion 360</span><span class="tag">FDM 3D printing</span><span class="tag">Arduino UNO</span><span class="tag">C/C++</span><span class="tag">IR sensors</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Build sheet</h4>
-            <table class="spec"><tbody>
-              <tr><td>Controller</td><td>Arduino UNO REV3</td></tr>
+            <div><h4>Result</h4><p>The robot ran the course autonomously: following the tape, curving where needed, collecting balls, and dumping them at the finish. The build came in around $185 in parts. The team named PID control for the line-following loop as the next step, since bang-bang behavior was the limit on precision.</p></div>
+            <p class="tools">Tools: Fusion 360, FDM 3D printing, Arduino UNO, C/C++, IR sensors</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Build sheet</caption><tbody><tr><td>Controller</td><td>Arduino UNO REV3</td></tr>
               <tr><td>Drive servos</td><td>2 &times; MG995 360&deg;</td></tr>
               <tr><td>Actuator servos</td><td>MG995, SG90</td></tr>
               <tr><td>Sensing</td><td>IR &times; 2, break-beam</td></tr>
               <tr><td>Power</td><td>8&times;AA, 12 V</td></tr>
               <tr><td>Structure</td><td>PLA, printed in-house</td></tr>
-              <tr><td>Parts cost</td><td>&asymp; $185</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/bulldozer-robot.jpg" alt="The assembled Bulldozer MK I robot with printed chassis, Arduino, servos and ball hopper" loading="lazy">
-            <figcaption>Bulldozer MK I assembled: printed chassis, Arduino UNO, drive servos, and the collection hopper.</figcaption>
-          </figure>
-          <div class="figs">
-            <figure>
-              <img src="images/bulldozer-detail.jpg" alt="Close-up of the Arduino board and servo wiring on the printed chassis" loading="lazy">
-              <figcaption>Controller and servo wiring.</figcaption>
-            </figure>
+              <tr><td>Parts cost</td><td>&asymp; $185</td></tr></tbody></table>
+            <figure><a class="shot" href="images/bulldozer-robot.jpg"><img src="images/w/bulldozer-robot-952.webp" srcset="images/w/bulldozer-robot-480.webp 480w, images/w/bulldozer-robot-952.webp 952w" sizes="(max-width: 60rem) 92vw, 30rem" width="952" height="1288" alt="The assembled Bulldozer MK I robot with printed chassis, Arduino, servos and ball hopper" loading="lazy" decoding="async"></a><figcaption>Bulldozer MK I assembled: printed chassis, Arduino UNO, drive servos, and the collection hopper.</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/bulldozer-detail.jpg"><img src="images/w/bulldozer-detail-960.webp" srcset="images/w/bulldozer-detail-480.webp 480w, images/w/bulldozer-detail-960.webp 960w, images/w/bulldozer-detail-1112.webp 1112w" sizes="(max-width: 60rem) 45vw, 15rem" width="1112" height="1401" alt="Close-up of the Arduino board and servo wiring on the printed chassis" loading="lazy" decoding="async"></a><figcaption>Controller and servo wiring.</figcaption></figure></div>
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- ARM ---- -->
-    <article class="card" data-tags="mech">
-      <div class="card-meta"><span class="code">ESC 111</span><span>Elements of Engineering Design, BMCC</span><span class="when">Fall 2023 &middot; Team of 4</span></div>
-      <h3>Six-degree-of-freedom robotic arm: pick-and-place and coordinate mapping</h3>
-      <p class="thesis">Scripting a six-servo arm to move a cube between defined positions, then deriving the mapping between the arm's own coordinates and physical space.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Drive a six-servo robotic arm to pick up a cube and place it at two different positions from a calibrated zero pose. Separately, establish the relationship between robot coordinates and physical coordinates, and validate the formula relating Z to X and Y.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="robotic-arm" data-tags="mech">
+        <summary>
+          <div><h3>Six-degree-of-freedom robotic arm: pick-and-place and coordinate mapping</h3><p>Scripting a six-servo arm to move a cube between defined positions, then deriving the mapping between the arm's own coordinates and physical space.</p></div>
+          <span class="meta"><b>ESC 111</b>Fall 2023<br>Team of 4</span>
+          <span class="thumb"><img src="images/w/robotic-arm-480.webp" srcset="images/w/robotic-arm-480.webp 480w" sizes="9rem" width="688" height="533" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Drive a six-servo robotic arm to pick up a cube and place it at two different positions from a calibrated zero pose. Separately, establish the relationship between robot coordinates and physical coordinates, and validate the formula relating Z to X and Y.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Calibrated all six servos to a zero reference pose, then built the motion script two ways and compared them: teaching positions through the manual controls and saving the result, then writing servo values directly in code.</li>
             <li>Wrapped the sequence in a macro loop so the pick-and-place cycle could repeat a specified number of times.</li>
             <li>Simulated the intersection of the arm's work envelope with the Oxy plane and with a vertical plane at zero elevation angle, and checked the derived Z(X, Y) relationship against those intersections.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>The task completed reliably with the manually taught script. The real lesson was redundancy: the same end position is reachable through more than one combination of joint angles, so precision came down to which combination you chose, not to the code being complicated.</p></div>
-          <div class="tags"><span class="tag">6-DOF arm</span><span class="tag">Macro scripting</span><span class="tag">Servo calibration</span><span class="tag">Kinematics</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Scope</h4>
-            <table class="spec"><tbody>
-              <tr><td>Degrees of freedom</td><td>6</td></tr>
+            <div><h4>Result</h4><p>The task completed reliably with the manually taught script. The real lesson was redundancy: the same end position is reachable through more than one combination of joint angles, so precision came down to which combination you chose, not to the code being complicated.</p></div>
+            <p class="tools">Tools: 6-DOF arm, Macro scripting, Servo calibration, Kinematics</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Scope</caption><tbody><tr><td>Degrees of freedom</td><td>6</td></tr>
               <tr><td>Task</td><td>Pick &amp; place, 2 targets</td></tr>
               <tr><td>Methods compared</td><td>Taught vs coded</td></tr>
               <tr><td>Coordinate work</td><td>Robot &harr; physical</td></tr>
-              <tr><td>Validation</td><td>Envelope &cap; Oxy, XZ</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/robotic-arm.jpg" alt="The six-servo robotic arm gripping a wooden cube mid pick-and-place" loading="lazy">
-            <figcaption>The arm holding the cube at the pick position. The same end point is reachable through more than one set of joint angles. Choosing which was the hard part.</figcaption>
-          </figure>
-          <div class="figs">
-            <figure>
-              <img src="images/robotic-arm-lab.jpg" alt="The six-degree-of-freedom arm on the lab bench beside the control workstation" loading="lazy">
-              <figcaption>Bench setup and control station.</figcaption>
-            </figure>
+              <tr><td>Validation</td><td>Envelope &cap; Oxy, XZ</td></tr></tbody></table>
+            <figure><a class="shot" href="images/robotic-arm.jpg"><img src="images/w/robotic-arm-688.webp" srcset="images/w/robotic-arm-480.webp 480w, images/w/robotic-arm-688.webp 688w" sizes="(max-width: 60rem) 92vw, 30rem" width="688" height="533" alt="The six-servo robotic arm gripping a wooden cube mid pick-and-place" loading="lazy" decoding="async"></a><figcaption>The arm holding the cube at the pick position. The same end point is reachable through more than one set of joint angles. Choosing which was the hard part.</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/robotic-arm-lab.jpg"><img src="images/w/robotic-arm-lab-960.webp" srcset="images/w/robotic-arm-lab-480.webp 480w, images/w/robotic-arm-lab-960.webp 960w, images/w/robotic-arm-lab-1125.webp 1125w" sizes="(max-width: 60rem) 45vw, 15rem" width="1125" height="1500" alt="The six-degree-of-freedom arm on the lab bench beside the control workstation" loading="lazy" decoding="async"></a><figcaption>Bench setup and control station.</figcaption></figure></div>
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- BRIDGE ---- -->
-    <article class="card" data-tags="fea">
-      <div class="card-meta"><span class="code">ESC 111</span><span>Elements of Engineering Design, BMCC</span><span class="when">Fall 2023 &middot; Team of 6</span></div>
-      <h3>Tongue-depressor bridge: SAP2000 truss analysis, then a real load test</h3>
-      <p class="thesis">Analysis first, construction second. The bridge held 152 lb against a 150 lb requirement, with no member failures.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Design and build a bridge from tongue depressors, nuts, and bolts that carries a 150 lb load without any structural member breaking. The design had to be justified by analysis before a single stick was glued.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="bridge" data-tags="fea">
+        <summary>
+          <div><h3>Tongue-depressor bridge: SAP2000 truss analysis, then a real load test</h3><p>Analysis first, construction second. The bridge held 152 lb against a 150 lb requirement, with no member failures.</p></div>
+          <span class="meta"><b>ESC 111</b>Fall 2023<br>Team of 6</span>
+          <span class="thumb"><img src="images/w/bridge-load-test-480.webp" srcset="images/w/bridge-load-test-480.webp 480w" sizes="9rem" width="948" height="849" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Design and build a bridge from tongue depressors, nuts, and bolts that carries a 150 lb load without any structural member breaking. The design had to be justified by analysis before a single stick was glued.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Built the truss as individual frames in SAP2000 and read out the axial force in every member, using sign to separate tension from compression.</li>
             <li>Studied how force distribution changes with member angle at constant applied load, and exploited geometric and load symmetry so the whole structure did not have to be scrutinized joint by joint.</li>
             <li>Tested a single stick to establish its allowable force, then worked backward from the member forces to the number of sticks each member needed.</li>
             <li>Carried the analysis through progressive stages (one-, two-, and three-bay trusses first), comparing theoretical against experimental forces before committing to the final geometry.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>Members 1 and 11&ndash;15 were identified as the compression members, a single stick was rated at 16.96 lb, and the analysis called for 117 sticks. Only one change was needed between analysis and built structure. Under test it carried 152 lb with no member failures, which made SAP2000's prediction as much the result as the bridge was.</p></div>
-          <div class="tags"><span class="tag">SAP2000</span><span class="tag">Truss analysis</span><span class="tag">Method of joints</span><span class="tag">Physical load testing</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Test record</h4>
-            <table class="spec"><tbody>
-              <tr><td>Design load</td><td>150 lb</td></tr>
+            <div><h4>Result</h4><p>Members 1 and 11&ndash;15 were identified as the compression members, a single stick was rated at 16.96 lb, and the analysis called for 117 sticks. Only one change was needed between analysis and built structure. Under test it carried 152 lb with no member failures, which made SAP2000's prediction as much the result as the bridge was.</p></div>
+            <p class="tools">Tools: SAP2000, Truss analysis, Method of joints, Physical load testing</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Test record</caption><tbody><tr><td>Design load</td><td>150 lb</td></tr>
               <tr><td>Load carried</td><td>152 lb</td></tr>
               <tr><td>Member failures</td><td>0</td></tr>
               <tr><td>Single-stick capacity</td><td>16.96 lb</td></tr>
               <tr><td>Sticks required</td><td>117</td></tr>
-              <tr><td>Compression members</td><td>1, 11&ndash;15</td></tr>
-            </tbody></table>
-          </div>
-          <figure>
-            <img src="images/bridge-load-test.jpg" alt="The tongue-depressor bridge on its test rig with weight hanging from mid-span" loading="lazy">
-            <figcaption>The load test. 152&nbsp;lb hanging at mid-span against a 150&nbsp;lb requirement, with no member failures.</figcaption>
-          </figure>
-          <div class="figs">
-            <figure>
-              <img src="images/bridge-truss.jpg" alt="Close-up of the bolted tongue-depressor truss members" loading="lazy">
-              <figcaption>Bolted truss members.</figcaption>
-            </figure>
+              <tr><td>Compression members</td><td>1, 11&ndash;15</td></tr></tbody></table>
+            <figure><a class="shot" href="images/bridge-load-test.jpg"><img src="images/w/bridge-load-test-948.webp" srcset="images/w/bridge-load-test-480.webp 480w, images/w/bridge-load-test-948.webp 948w" sizes="(max-width: 60rem) 92vw, 30rem" width="948" height="849" alt="The tongue-depressor bridge on its test rig with weight hanging from mid-span" loading="lazy" decoding="async"></a><figcaption>The load test. 152&nbsp;lb hanging at mid-span against a 150&nbsp;lb requirement, with no member failures.</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/bridge-truss.jpg"><img src="images/w/bridge-truss-917.webp" srcset="images/w/bridge-truss-480.webp 480w, images/w/bridge-truss-917.webp 917w" sizes="(max-width: 60rem) 45vw, 15rem" width="917" height="1500" alt="Close-up of the bolted tongue-depressor truss members" loading="lazy" decoding="async"></a><figcaption>Bolted truss members.</figcaption></figure></div>
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- MATERIALS ---- -->
-    <article class="card" data-tags="cad">
-      <div class="card-meta"><span class="code">ME 46100</span><span>Engineering Materials</span><span class="when">Spring 2026 &middot; Team of 3</span></div>
-      <h3>Materials selection for bicycle frames: why four material classes coexist</h3>
-      <p class="thesis">Most structural applications settle on one material class. The bicycle industry runs four at once. This project used Ashby indices to explain why that segmentation is rational.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>A road frame sees peak bottom-bracket loads above 1,500 N and millions of fatigue cycles, while the designer minimizes mass, controls compliance, and keeps cost accessible. No single material wins on every axis, so the question is not "which is best" but "which is best for which segment."</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="bike-materials" data-tags="cad">
+        <summary>
+          <div><h3>Materials selection for bicycle frames: why four material classes coexist</h3><p>Most structural applications settle on one material class. The bicycle industry runs four at once. This project used Ashby indices to explain why that segmentation is rational.</p></div>
+          <span class="meta"><b>ME 46100</b>Spring 2026<br>Team of 3</span>
+          <span class="thumb-none"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>A road frame sees peak bottom-bracket loads above 1,500 N and millions of fatigue cycles, while the designer minimizes mass, controls compliance, and keeps cost accessible. No single material wins on every axis, so the question is not "which is best" but "which is best for which segment."</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Characterized the loading environment member by member: axial in seat and down tubes, bending in the top and down tubes, torsion in the rear triangle, cyclic fatigue at every welded or bonded junction.</li>
             <li>Traced each material's macroscopic properties to its microstructure and crystal structure, then examined how processing reshapes that microstructure.</li>
             <li>Applied Ashby performance indices (E/&rho; for axial stiffness, E<sup>1/2</sup>/&rho; for bending) rather than comparing raw property values.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>The index ranking reproduces the market. Steel is the only class with a true endurance limit and owns touring and custom builds; aluminum wins stiffness per dollar and owns the mid-range; titanium is corrosion-immune and long-lived at roughly 30&times; the tubing cost, so it stays premium; CFRP has the best specific stiffness but carries barely-visible impact damage and poor repairability, so it stays in racing.</p></div>
-          <div class="tags"><span class="tag">Ashby selection</span><span class="tag">Microstructure analysis</span><span class="tag">Fatigue &amp; fracture</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Candidates compared</h4>
-            <table class="spec"><tbody>
-              <tr><td>4130 CrMo steel</td><td>&sigma;<sub>e</sub> &asymp; 380 MPa</td></tr>
+            <div><h4>Result</h4><p>The index ranking reproduces the market. Steel is the only class with a true endurance limit and owns touring and custom builds; aluminum wins stiffness per dollar and owns the mid-range; titanium is corrosion-immune and long-lived at roughly 30&times; the tubing cost, so it stays premium; CFRP has the best specific stiffness but carries barely-visible impact damage and poor repairability, so it stays in racing.</p></div>
+            <p class="tools">Tools: Ashby selection, Microstructure analysis, Fatigue &amp; fracture</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Candidates compared</caption><tbody><tr><td>4130 CrMo steel</td><td>&sigma;<sub>e</sub> &asymp; 380 MPa</td></tr>
               <tr><td>Al 6061-T6</td><td>E 69 GPa</td></tr>
               <tr><td>Al 7005-T6</td><td>&sigma;<sub>y</sub> 290 MPa</td></tr>
               <tr><td>Ti-3Al-2.5V</td><td>&sigma;<sub>y</sub> 483 MPa</td></tr>
               <tr><td>CFRP T700</td><td>&rho; 1.60 g/cm&sup3;</td></tr>
-              <tr><td>Frame mass range</td><td>0.8&ndash;4.5 kg</td></tr>
-            </tbody></table>
+              <tr><td>Frame mass range</td><td>0.8&ndash;4.5 kg</td></tr></tbody></table>
+            
+            
           </div>
         </div>
-      </div>
-    </article>
-
-    <!-- ---- HOUSE ---- -->
-    <article class="card" data-tags="cad research">
-      <div class="card-meta"><span class="code">CY-PASS</span><span>BMCC Engineering Internship</span><span class="when">May &ndash; Aug 2023</span></div>
-      <h3>Residential structural design and material cost analysis</h3>
-      <p class="thesis">A first structural design done end to end: load path, member sizing in industry software, and a full material budget for a 30 &times; 28 ft house.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>Problem</h4><p>Take a residential structure from load definition through member sizing to a costed bill of materials, working under real construction codes rather than textbook idealizations.</p></div>
-          <div class="blk"><h4>Approach</h4><ul>
+      </details>
+      <details class="project" id="house" data-tags="cad research">
+        <summary>
+          <div><h3>Residential structural design and material cost analysis</h3><p>A first structural design done end to end: load path, member sizing in industry software, and a full material budget for a 30 &times; 28 ft house.</p></div>
+          <span class="meta"><b>CY-PASS</b>May &ndash; Aug 2023</span>
+          <span class="thumb-none"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Take a residential structure from load definition through member sizing to a costed bill of materials, working under real construction codes rather than textbook idealizations.</p></div>
+            <div><h4>Approach</h4><ul>
             <li>Worked through dead, live, dynamic, and wind loads in PSF and PLF, separating point loads on columns from area loads on joists and beams, and traced the load path floor &rarr; beams &rarr; girders &rarr; columns &rarr; foundation &rarr; soil.</li>
             <li>Sized members in WoodWorks, then moved to Sizer for the full floor plan, and compared the two tools directly.</li>
             <li>Designed beams, columns, joists, walls, and stairs against AASHTO, IBC, and ACI provisions.</li>
             <li>Built the cost analysis from the design, and stated its limit plainly: materials only, no labor.</li>
           </ul></div>
-          <div class="blk"><h4>Result</h4><p>A complete 30 &times; 28 ft structural design with a $98,766 material budget, broken down by member type: columns dominated at $46,400, roughly three times the beam cost. This was also the project that moved me from civil toward mechanical.</p></div>
-          <div class="tags"><span class="tag">WoodWorks</span><span class="tag">Sizer</span><span class="tag">AASHTO / IBC / ACI</span><span class="tag">Cost estimation</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Cost breakdown</h4>
-            <table class="spec"><tbody>
-              <tr><td>Footprint</td><td>30 &times; 28 ft</td></tr>
+            <div><h4>Result</h4><p>A complete 30 &times; 28 ft structural design with a $98,766 material budget, broken down by member type: columns dominated at $46,400, roughly three times the beam cost. This was also the project that moved me from civil toward mechanical.</p></div>
+            <p class="tools">Tools: WoodWorks, Sizer, AASHTO / IBC / ACI, Cost estimation</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Cost breakdown</caption><tbody><tr><td>Footprint</td><td>30 &times; 28 ft</td></tr>
               <tr><td>Columns</td><td>$46,400</td></tr>
               <tr><td>Walls</td><td>$24,432</td></tr>
               <tr><td>Beams</td><td>$16,300</td></tr>
               <tr><td>Joists</td><td>$11,634</td></tr>
-              <tr><td><strong>Total materials</strong></td><td><strong>$98,766</strong></td></tr>
-            </tbody></table>
+              <tr><td><strong>Total materials</strong></td><td><strong>$98,766</strong></td></tr></tbody></table>
+            
+            
           </div>
         </div>
-      </div>
-    </article>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- ================= LEADERSHIP ================= -->
-<section class="band grey" id="leadership">
-  <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">Leadership</h2>
-      <p class="sec-sub">The IMPACT work is engineering of a different kind: a system with 25&ndash;30 people in it, a weekly deadline that cannot slip, and a failure mode measured in someone not getting paid.</p>
+<!-- ==================== Research ==================== -->
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Published research on subway heat</h2>
+      <p class="lead">A year of field measurement on New York City platforms became a peer-reviewed paper in September 2026.</p>
     </div>
-    <article class="card">
-      <div class="card-meta"><span class="code">IMPACT</span><span>Mentoring Program, BMCC</span><span class="when">Jan 2024 &ndash; Jan 2026</span></div>
-      <h3>Supervising mentor, timekeeper, and HR coordinator</h3>
-      <p class="thesis">Promoted from peer mentor into the role that keeps the program running: payroll accuracy, onboarding compliance, and the mentors themselves.</p>
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>The system I owned</h4><ul>
-            <li>Reviewed and audited weekly timesheets for 25&ndash;30 student employees, catching errors before they reached payroll, across two and a half years of week-by-week records.</li>
-            <li>Ran onboarding end to end, including the hardest case: F-1 international students without a Social Security Number, walked step by step through ISSO work authorization, the SSA appointment, and final employment verification.</li>
-            <li>Served as the liaison between mentors, program staff, and college administration, the first point of contact when something in a mentor's role went wrong.</li>
-            <li>Built the tracking systems and operational reports the program ran on, and wrote the guide new mentors are onboarded with.</li>
+    <div class="split">
+      <div class="text">
+        <h3>The Hidden Heatwave: Thermal Hazards in the New York City Subway System</h3>
+        <p>Building and Environment, Elsevier. Open access. Funded by NSF and NOAA.</p>
+        <p class="authors">A. R. Bah, M. Muntaha, L. Metlitsky, C. P. Vasquez, T. Ayala, <strong>I. Morel Lopez</strong>, S. Larose, K. Ditsch, K. Nielsen, S. Sharma, R. Blake, H. Norouzi</p>
+        <div class="actions"><a class="button" href="https://doi.org/10.1016/j.buildenv.2026.115327">Read the paper</a></div>
+        <p class="note" style="margin-top:.875rem">DOI 10.1016/j.buildenv.2026.115327, online 26 September 2026</p>
+      </div>
+      <div>
+        <h4>The study</h4>
+        <p>Thermal conditions on New York City subway platforms, measured inside the stations themselves rather than inferred from street-level weather. Riders wait underground in air that the surface forecast does not describe, and the gap between the two is the point.</p>
+        <h4 style="margin-top:1.75rem">My contribution</h4>
+        <p>Field measurement and data reduction. I recorded platform temperature and humidity at several stations across different operating periods, then cleaned the datasets and synchronized their timestamps in MATLAB and Python so runs taken on different days, by different loggers, could be read on one axis.</p>
+        <p>The alignment took the most time. Raw logger output from a subway platform drifts, and a sensor left on a bench reads nothing worth keeping. Checking a dataset before trusting any conclusion drawn from it is the habit the project left me with.</p>
+      </div>
+    </div>
+
+    <div class="index" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <details class="project" id="subway-fieldwork" data-tags="research">
+        <summary>
+          <div><h3>Monitoring heat in the New York City subway system</h3><p>A year of field measurement across four boroughs, turned into a data pipeline and a finding that air conditioning helps far less than riders assume.</p></div>
+          <span class="meta"><b>CUNY&ndash;MTA</b>Jun 2024 &ndash; Jun 2025</span>
+          <span class="thumb"><img src="images/w/subway-thermal-320.webp" srcset="images/w/subway-thermal-320.webp 320w" sizes="9rem" width="320" height="240" alt="" loading="lazy" decoding="async"></span>
+          <svg class="toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg>
+        </summary>
+        <div class="project-body" data-set>
+          <div class="prose">
+            <div><h4>Problem</h4><p>Heat waves are intensifying, and underground transit is among the most exposed infrastructure in the city, but nobody had characterized how much hotter platforms actually get, or whether stations with cooling systems were meaningfully better for riders and transit workers.</p></div>
+            <div><h4>Approach</h4><ul>
+            <li>Collected temperature and relative humidity with sensors and thermal infrared cameras across underground stations in the Bronx, Brooklyn, Manhattan, and Queens, over multiple seasons.</li>
+            <li>Owned the data pipeline: cleaning, time alignment across stations and collection dates, and visualization in Python and MATLAB.</li>
+            <li>Learned QGIS to build spatial maps of the findings, so the pattern could be read borough by borough instead of station by station.</li>
+            <li>Coordinated line coverage and thermal-camera logistics with the student team so collection windows stayed comparable between rounds, the constraint that made the seasonal comparison valid.</li>
           </ul></div>
-          <div class="blk"><h4>How I led</h4><p>I set the expectations with my circle in the first session: deadlines exist for a reason, everyone is a gear in the same system, decide for yourself what you share with mentees, come to me first, and tell me what I could do better. I meant the last one. I asked my mentors for written feedback on my own performance that same session, before they had any reason to trust me with it.</p></div>
-          <div class="blk"><h4>Mentoring, one student at a time</h4><p>Alongside the operations I carried my own mentees: rebuilding a student's next-semester schedule after a bad advisement path that would have cost him nearly a year; working through the financial case for summer classes with another, scholarships and part-time work included; taking a call from a third during finals week when meeting in person was impossible.</p></div>
-          <div class="tags"><span class="tag">Payroll audit</span><span class="tag">HR compliance</span><span class="tag">Onboarding</span><span class="tag">Excel</span><span class="tag">Bilingual EN/ES</span></div>
+            <div><h4>Result</h4><p>Platforms run consistently hotter and more humid than the surface. Queens and Brooklyn had the hottest platforms; the Bronx was coolest but most humid; Manhattan managed both high heat and high humidity despite having air conditioning. Cooled stations averaged 87.1 &deg;F in summer against 95.11 &deg;F elsewhere. The difference is real, but smaller than the presence of AC suggests. Thermal imagery also showed structural beams transmitting heat down onto platforms.</p>
+            <p>Presented at the American Geophysical Union meeting in Washington, D.C. and the American Meteorological Society meeting in New Orleans.</p></div>
+            <p class="tools">Tools: Python, MATLAB, QGIS, Thermal IR imaging, Field instrumentation</p>
+          </div>
+          <div class="aside">
+            <table class="spec"><caption>Findings</caption><tbody><tr><td>Boroughs surveyed</td><td>4</td></tr>
+              <tr><td>Fall heat index</td><td>80.18 &deg;F</td></tr>
+              <tr><td>Summer heat index</td><td>93.11 &deg;F</td></tr>
+              <tr><td>Summer, with AC</td><td>87.1 &deg;F</td></tr>
+              <tr><td>Summer, without</td><td>95.11 &deg;F</td></tr>
+              <tr><td>Hottest platforms</td><td>Queens, Brooklyn</td></tr>
+              <tr><td>Most humid</td><td>Bronx</td></tr></tbody></table>
+            <table class="spec"><caption>Funding</caption><tbody><tr><td>NOAA CESSRST</td><td>NA16SEC4810008</td></tr>
+              <tr><td>NSF REU</td><td>AGS-2150432</td></tr>
+              <tr><td>NSF IUSE</td><td>ICER-2023174</td></tr>
+              <tr><td>Pinkerton Foundation</td><td>HIRES</td></tr></tbody></table>
+            <figure><a class="shot" href="images/subway-thermal.jpg"><img src="images/w/subway-thermal-320.webp" srcset="images/w/subway-thermal-320.webp 320w" sizes="(max-width: 60rem) 92vw, 30rem" width="320" height="240" alt="Thermal infrared image of a subway platform reading about 109 degrees Fahrenheit" loading="lazy" decoding="async"></a><figcaption>FLIR capture on a platform: ~109&nbsp;&deg;F at the ceiling against 85&nbsp;&deg;F at track level. The ceiling structure reads hottest, the heat path the study set out to document.</figcaption></figure>
+            <div class="small"><figure><a class="shot" href="images/subway-thermal-camera.jpg"><img src="images/w/subway-thermal-camera-960.webp" srcset="images/w/subway-thermal-camera-480.webp 480w, images/w/subway-thermal-camera-960.webp 960w, images/w/subway-thermal-camera-1165.webp 1165w" sizes="(max-width: 60rem) 45vw, 15rem" width="1165" height="1082" alt="Thermal camera screen showing 42 degrees Celsius on a station platform" loading="lazy" decoding="async"></a><figcaption>On the camera: 42&nbsp;&deg;C at a station.</figcaption></figure></div>
+          </div>
         </div>
-        <div>
-          <div class="panel"><h4>Scope</h4>
-            <table class="spec"><tbody>
-              <tr><td>Tenure</td><td>2 years</td></tr>
+      </details>
+    </div>
+
+    <div class="chapter">
+      <h3>Conference presentations</h3>
+      <table class="talks" style="margin-top:1.25rem"><tbody>
+          <tr><td>August 2024</td><td>NOAA CESSRST / CREST Symposium<span>Summer Bridge research presentation</span></td><td>New York, NY</td></tr>
+          <tr><td>December 2024</td><td>American Geophysical Union Annual Meeting<span>Poster: Heating Monitoring in the New York Subway System</span></td><td>Washington, D.C.</td></tr>
+          <tr><td>January 2025</td><td>American Meteorological Society Annual Meeting<span>Poster presentation, subway thermal environment</span></td><td>New Orleans, LA</td></tr>
+          <tr><td>Spring 2025</td><td>CUNY&ndash;MTA program research showcase<span>Lead author, Queens line poster</span></td><td>New York, NY</td></tr>
+      </tbody></table>
+      <div class="photo-row" data-set>
+        <a class="shot" href="images/conferences/agu-1.jpg" data-caption="AGU 2024, Washington D.C. Walking a visitor through the results."><img src="images/w/conferences-agu-1-960.webp" srcset="images/w/conferences-agu-1-480.webp 480w, images/w/conferences-agu-1-960.webp 960w, images/w/conferences-agu-1-989.webp 989w" sizes="(max-width: 40rem) 45vw, 15rem" width="989" height="867" alt="Isaac presenting the subway heat poster at the AGU annual meeting" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/agu-2.jpg" data-caption="AGU 2024. Fielding questions at the board."><img src="images/w/conferences-agu-2-960.webp" srcset="images/w/conferences-agu-2-480.webp 480w, images/w/conferences-agu-2-960.webp 960w, images/w/conferences-agu-2-1400.webp 1400w" sizes="(max-width: 40rem) 45vw, 15rem" width="1400" height="793" alt="Isaac discussing the poster with two attendees at AGU" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/agu-3.jpg" data-caption="AGU 2024. One-on-one at the poster."><img src="images/w/conferences-agu-3-960.webp" srcset="images/w/conferences-agu-3-480.webp 480w, images/w/conferences-agu-3-960.webp 960w, images/w/conferences-agu-3-1056.webp 1056w" sizes="(max-width: 40rem) 45vw, 15rem" width="1056" height="845" alt="Isaac in conversation with an attendee in front of the AGU poster" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/agu-team.jpg" data-caption="The CUNY–MTA student team in the poster hall."><img src="images/w/conferences-agu-team-960.webp" srcset="images/w/conferences-agu-team-480.webp 480w, images/w/conferences-agu-team-960.webp 960w, images/w/conferences-agu-team-1400.webp 1400w" sizes="(max-width: 40rem) 45vw, 15rem" width="1400" height="1050" alt="Isaac with the CUNY-MTA student research team in the AGU poster hall" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/ams-1.jpg" data-caption="AMS 2025, New Orleans. At the board with the badge on."><img src="images/w/conferences-ams-1-573.webp" srcset="images/w/conferences-ams-1-480.webp 480w, images/w/conferences-ams-1-573.webp 573w" sizes="(max-width: 40rem) 45vw, 15rem" width="573" height="480" alt="Isaac standing beside the subway heat poster at the AMS annual meeting" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/ams-poster.jpg" data-caption="The poster itself: methods, seasonal heat-index results, and the AC comparison."><img src="images/w/conferences-ams-poster-960.webp" srcset="images/w/conferences-ams-poster-480.webp 480w, images/w/conferences-ams-poster-960.webp 960w, images/w/conferences-ams-poster-965.webp 965w" sizes="(max-width: 40rem) 45vw, 15rem" width="965" height="813" alt="The AMS poster: Heating Monitoring in the New York Subway System" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/ams-team.jpg" data-caption="The cohort and faculty advisors."><img src="images/w/conferences-ams-team-960.webp" srcset="images/w/conferences-ams-team-480.webp 480w, images/w/conferences-ams-team-960.webp 960w, images/w/conferences-ams-team-1400.webp 1400w" sizes="(max-width: 40rem) 45vw, 15rem" width="1400" height="1050" alt="Group photo of the research cohort and faculty advisors at the AMS meeting" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/cypass-1.jpg" data-caption="CY-PASS symposium, City College. Presenting Bulldozer MK I."><img src="images/w/conferences-cypass-1-960.webp" srcset="images/w/conferences-cypass-1-480.webp 480w, images/w/conferences-cypass-1-960.webp 960w, images/w/conferences-cypass-1-1222.webp 1222w" sizes="(max-width: 40rem) 45vw, 15rem" width="1222" height="1258" alt="Isaac presenting the Bulldozer MK I poster at the City College symposium" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/cypass-2.jpg" data-caption="With the team at the poster session."><img src="images/w/conferences-cypass-2-960.webp" srcset="images/w/conferences-cypass-2-480.webp 480w, images/w/conferences-cypass-2-960.webp 960w, images/w/conferences-cypass-2-1400.webp 1400w" sizes="(max-width: 40rem) 45vw, 15rem" width="1400" height="1087" alt="Isaac with teammates at the CY-PASS poster session" loading="lazy" decoding="async"></a>
+        <a class="shot" href="images/conferences/cypass-poster.jpg" data-caption="The Bulldozer poster: objectives, the ramp redesign, cost breakdown, and the control logic."><img src="images/w/conferences-cypass-poster-960.webp" srcset="images/w/conferences-cypass-poster-480.webp 480w, images/w/conferences-cypass-poster-960.webp 960w, images/w/conferences-cypass-poster-1572.webp 1572w" sizes="(max-width: 40rem) 45vw, 15rem" width="1572" height="1186" alt="The Bulldozer MK I project poster: objectives, design iterations, cost and programming" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Leadership ==================== -->
+<section class="section" id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Leadership</h2>
+      <p class="lead">Supervising mentor, timekeeper and HR coordinator for the IMPACT mentoring program at BMCC, January 2024 to January 2026.</p>
+    </div>
+    <div class="split flip">
+      <div class="text">
+        <p>Promoted from peer mentor into the role that keeps the program running: payroll accuracy, onboarding compliance, and the mentors themselves.</p>
+            <table class="spec"><caption>Scope</caption><tbody><tr><td>Tenure</td><td>2 years</td></tr>
               <tr><td>Employees on payroll</td><td>25&ndash;30</td></tr>
               <tr><td>Payroll cycle</td><td>Weekly</td></tr>
               <tr><td>Timekeeping records</td><td>50+ weeks</td></tr>
               <tr><td>Mentors onboarded</td><td>10+</td></tr>
-              <tr><td>Compliance training</td><td>ESPARC &middot; WVP</td></tr>
-            </tbody></table>
-          </div>
-        </div>
+              <tr><td>Compliance training</td><td>ESPARC &middot; WVP</td></tr></tbody></table>
       </div>
-    </article>
-  
-    <details class="gallery">
-      <summary>Photos from the program <span class="count">(3)</span> <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="gal-grid">
-        <figure>
-          <button class="shot" type="button" data-full="images/leadership/impact-1.jpg" data-cap="The mentor team. Coordinating this group (scheduling, onboarding, payroll) was the job." aria-label="Open larger: The IMPACT mentor team together at a program event">
-            <img src="images/leadership/impact-1.jpg" alt="The IMPACT mentor team together at a program event" loading="lazy">
-          </button>
-          <figcaption>The mentor team. Coordinating this group (scheduling, onboarding, payroll) was the job.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/leadership/impact-2.jpg" data-cap="With mentees and mentors on campus." aria-label="Open larger: Isaac with fellow students at a campus IMPACT event">
-            <img src="images/leadership/impact-2.jpg" alt="Isaac with fellow students at a campus IMPACT event" loading="lazy">
-          </button>
-          <figcaption>With mentees and mentors on campus.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/leadership/impact-3.jpg" data-cap="A program event. Community building was half of what made the mentoring work." aria-label="Open larger: IMPACT students around a table at a seasonal program event">
-            <img src="images/leadership/impact-3.jpg" alt="IMPACT students around a table at a seasonal program event" loading="lazy">
-          </button>
-          <figcaption>A program event. Community building was half of what made the mentoring work.</figcaption>
-        </figure>
+      <div class="prose">
+            <div><h3>The system I owned</h3><ul>
+            <li>Reviewed and audited weekly timesheets for 25&ndash;30 student employees, catching errors before they reached payroll, across two years of week-by-week records.</li>
+            <li>Ran onboarding end to end, including the hardest case: F-1 international students without a Social Security Number, walked step by step through ISSO work authorization, the SSA appointment, and final employment verification.</li>
+            <li>Served as the liaison between mentors, program staff, and college administration, the first point of contact when something in a mentor's role went wrong.</li>
+            <li>Built the tracking systems and operational reports the program ran on, and wrote the guide new mentors are onboarded with.</li>
+          </ul></div>
+            <div><h3>How I led</h3><p>I set the expectations with my circle in the first session: deadlines exist for a reason, everyone is a gear in the same system, decide for yourself what you share with mentees, come to me first, and tell me what I could do better. I meant the last one. I asked my mentors for written feedback on my own performance that same session, before they had any reason to trust me with it.</p></div>
+            <div><h3>Mentoring, one student at a time</h3><p>Alongside the operations I carried my own mentees: rebuilding a student's next-semester schedule after a bad advisement path that would have cost him nearly a year; working through the financial case for summer classes with another, scholarships and part-time work included; taking a call from a third during finals week when meeting in person was impossible.</p></div>
       </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================= PUBLICATIONS ================= -->
-<section class="band" id="publications">
-  <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">Publications</h2>
-      <p class="sec-sub">The field measurements behind the conference posters below became a peer-reviewed journal paper in September 2026.</p>
     </div>
-
-    <article class="card">
-      <div class="card-meta">
-        <span class="code">Peer-reviewed</span>
-        <span>Building and Environment &middot; Elsevier</span>
-        <span class="when">September 2026 &middot; Open access</span>
-      </div>
-
-      <h3>The Hidden Heatwave: Thermal Hazards in the New York City Subway System</h3>
-
-      <p class="authors">A. R. Bah, M. Muntaha, L. Metlitsky, C. P. Vasquez, T. Ayala, <strong>I. Morel Lopez</strong>, S. Larose, K. Ditsch, K. Nielsen, S. Sharma, R. Blake, H. Norouzi</p>
-
-      <div class="cols">
-        <div>
-          <div class="blk"><h4>The study</h4>
-            <p>Thermal conditions on New York City subway platforms, measured inside the stations themselves rather than inferred from street-level weather. Riders wait underground in air that the surface forecast does not describe, and the gap between the two is the point.</p>
-          </div>
-          <div class="blk"><h4>My contribution</h4>
-            <p>Field measurement and data reduction. I recorded platform temperature and humidity at several stations across different operating periods, then cleaned the datasets and synchronized their timestamps in MATLAB and Python so runs taken on different days, by different loggers, could be read on one axis.</p>
-            <p>The alignment took the most time. Raw logger output from a subway platform drifts, and a sensor left on a bench reads nothing worth keeping. Checking a dataset before trusting any conclusion drawn from it is the habit the project left me with.</p>
-          </div>
-          <div class="tags"><span class="tag">Field instrumentation</span><span class="tag">MATLAB</span><span class="tag">Python</span><span class="tag">Time-series alignment</span><span class="tag">Heat index</span><span class="tag">NSF &amp; NOAA funded</span></div>
-        </div>
-        <div>
-          <div class="panel"><h4>Record</h4>
-            <table class="spec"><tbody>
-              <tr><td>Journal</td><td>Building and Environment</td></tr>
-              <tr><td>Publisher</td><td>Elsevier</td></tr>
-              <tr><td>Online</td><td>26 September 2026</td></tr>
-              <tr><td>Access</td><td>Open, Creative Commons</td></tr>
-              <tr><td>Authors</td><td>12</td></tr>
-              <tr><td>Author position</td><td>6th</td></tr>
-            </tbody></table>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-links">
-        <a class="btn btn-solid" href="https://doi.org/10.1016/j.buildenv.2026.115327" target="_blank" rel="noopener">Read the paper</a>
-        <span class="pub-doi">DOI: 10.1016/j.buildenv.2026.115327</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================= CONFERENCES ================= -->
-<section class="band grey" id="conferences">
-  <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">Conferences</h2>
-      <p class="sec-sub">All from the CUNY&ndash;MTA subway heat project, presented as posters and translated from raw field data into something an audience of scientists could read in ninety seconds.</p>
-    </div>
-    <div class="tl">
-      <div class="tl-row"><div class="tl-when">August 2024</div><div class="tl-what">NOAA CESSRST / CREST Symposium<span>Summer Bridge research presentation</span></div><div class="tl-where">New York, NY</div></div>
-      <div class="tl-row"><div class="tl-when">December 2024</div><div class="tl-what">American Geophysical Union Annual Meeting<span>Poster: Heating Monitoring in the New York Subway System</span></div><div class="tl-where">Washington, D.C.</div></div>
-      <div class="tl-row"><div class="tl-when">January 2025</div><div class="tl-what">American Meteorological Society Annual Meeting<span>Poster presentation, subway thermal environment</span></div><div class="tl-where">New Orleans, LA</div></div>
-      <div class="tl-row"><div class="tl-when">Spring 2025</div><div class="tl-what">CUNY&ndash;MTA program research showcase<span>Lead author, Queens line poster</span></div><div class="tl-where">New York, NY</div></div>
-    </div>
-  
-    <details class="gallery">
-      <summary>Photos from the conferences <span class="count">(10)</span> <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="gal-grid">
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/agu-1.jpg" data-cap="AGU 2024, Washington D.C. Walking a visitor through the results." aria-label="Open larger: Isaac presenting the subway heat poster at the AGU annual meeting">
-            <img src="images/conferences/agu-1.jpg" alt="Isaac presenting the subway heat poster at the AGU annual meeting" loading="lazy">
-          </button>
-          <figcaption>AGU 2024, Washington D.C. Walking a visitor through the results.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/agu-2.jpg" data-cap="AGU 2024. Fielding questions at the board." aria-label="Open larger: Isaac discussing the poster with two attendees at AGU">
-            <img src="images/conferences/agu-2.jpg" alt="Isaac discussing the poster with two attendees at AGU" loading="lazy">
-          </button>
-          <figcaption>AGU 2024. Fielding questions at the board.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/agu-3.jpg" data-cap="AGU 2024. One-on-one at the poster." aria-label="Open larger: Isaac in conversation with an attendee in front of the AGU poster">
-            <img src="images/conferences/agu-3.jpg" alt="Isaac in conversation with an attendee in front of the AGU poster" loading="lazy">
-          </button>
-          <figcaption>AGU 2024. One-on-one at the poster.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/agu-team.jpg" data-cap="The CUNY&ndash;MTA student team in the poster hall." aria-label="Open larger: Isaac with the CUNY-MTA student research team in the AGU poster hall">
-            <img src="images/conferences/agu-team.jpg" alt="Isaac with the CUNY-MTA student research team in the AGU poster hall" loading="lazy">
-          </button>
-          <figcaption>The CUNY&ndash;MTA student team in the poster hall.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/ams-1.jpg" data-cap="AMS 2025, New Orleans. At the board with the badge on." aria-label="Open larger: Isaac standing beside the subway heat poster at the AMS annual meeting">
-            <img src="images/conferences/ams-1.jpg" alt="Isaac standing beside the subway heat poster at the AMS annual meeting" loading="lazy">
-          </button>
-          <figcaption>AMS 2025, New Orleans. At the board with the badge on.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/ams-poster.jpg" data-cap="The poster itself: methods, seasonal heat-index results, and the AC comparison." aria-label="Open larger: The AMS poster: Heating Monitoring in the New York Subway System">
-            <img src="images/conferences/ams-poster.jpg" alt="The AMS poster: Heating Monitoring in the New York Subway System" loading="lazy">
-          </button>
-          <figcaption>The poster itself: methods, seasonal heat-index results, and the AC comparison.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/ams-team.jpg" data-cap="The cohort and faculty advisors." aria-label="Open larger: Group photo of the research cohort and faculty advisors at the AMS meeting">
-            <img src="images/conferences/ams-team.jpg" alt="Group photo of the research cohort and faculty advisors at the AMS meeting" loading="lazy">
-          </button>
-          <figcaption>The cohort and faculty advisors.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/cypass-1.jpg" data-cap="CY-PASS symposium, City College. Presenting Bulldozer MK I." aria-label="Open larger: Isaac presenting the Bulldozer MK I poster at the City College symposium">
-            <img src="images/conferences/cypass-1.jpg" alt="Isaac presenting the Bulldozer MK I poster at the City College symposium" loading="lazy">
-          </button>
-          <figcaption>CY-PASS symposium, City College. Presenting Bulldozer MK I.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/cypass-2.jpg" data-cap="With the team at the poster session." aria-label="Open larger: Isaac with teammates at the CY-PASS poster session">
-            <img src="images/conferences/cypass-2.jpg" alt="Isaac with teammates at the CY-PASS poster session" loading="lazy">
-          </button>
-          <figcaption>With the team at the poster session.</figcaption>
-        </figure>
-        <figure>
-          <button class="shot" type="button" data-full="images/conferences/cypass-poster.jpg" data-cap="The Bulldozer poster: objectives, the ramp redesign, cost breakdown, and the control logic." aria-label="Open larger: The Bulldozer MK I project poster: objectives, design iterations, cost and programming">
-            <img src="images/conferences/cypass-poster.jpg" alt="The Bulldozer MK I project poster: objectives, design iterations, cost and programming" loading="lazy">
-          </button>
-          <figcaption>The Bulldozer poster: objectives, the ramp redesign, cost breakdown, and the control logic.</figcaption>
-        </figure>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================= BACKGROUND ================= -->
-<section class="band" id="background">
-  <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">Background</h2>
-    </div>
-    <div class="two">
-      <div class="card" style="margin-bottom:0;">
-        <h3 style="font-size:22px;margin-bottom:20px;">Software &amp; methods</h3>
-        <dl style="margin:0;">
-          <div class="srow"><dt>CAD</dt><dd>Fusion 360 (advanced), SolidWorks, AutoCAD</dd></div>
-          <div class="srow"><dt>Simulation</dt><dd>SolidWorks Simulation (static, buckling, drop test), SimScale CFD, SAP2000</dd></div>
-          <div class="srow"><dt>Computation</dt><dd>MATLAB, Python, C/C++</dd></div>
-          <div class="srow"><dt>Methods</dt><dd>Finite element analysis, mesh convergence, Goodman fatigue, Castigliano, Ashby selection, uncertainty analysis</dd></div>
-          <div class="srow"><dt>Hardware</dt><dd>Arduino, servo &amp; sensor integration, FDM 3D printing, thermal IR imaging</dd></div>
-          <div class="srow"><dt>Data</dt><dd>Excel (advanced), QGIS, LaTeX, technical reporting</dd></div>
-          <div class="srow"><dt>Languages</dt><dd>English, Spanish (native)</dd></div>
-        </dl>
-      </div>
-      <div class="card" style="margin-bottom:0;">
-        <h3 style="font-size:22px;margin-bottom:20px;">Education</h3>
-        <div class="edu">
-          <b>The City College of New York</b>
-          <span>B.E. Mechanical Engineering, Grove School of Engineering</span>
-          <em>Expected June 2027 &middot; Accelerated Master's (4+1) track</em>
-        </div>
-        <div class="edu">
-          <b>Borough of Manhattan Community College</b>
-          <span>A.S. Engineering Science</span>
-          <em>Fall 2024 &middot; GPA 3.75</em>
-        </div>
-        <div class="chips">
-          <span>Heat Transfer</span><span>Fluid Mechanics</span><span>Thermodynamics</span>
-          <span>Finite Element Analysis</span><span>Mechanical Systems Design</span>
-          <span>Materials Science</span><span>Mechanics of Materials</span>
-          <span>Mechatronics</span><span>Nuclear Reactor Design &amp; Safety</span>
-          <span>Aero-Thermal-Fluids Lab</span><span>Computer-Aided Design</span>
-        </div>
-        <p style="font-size:15px;color:var(--text-2);margin-top:20px;">Focus for graduate study: thermal-fluid and nuclear energy systems, with FEA and materials science as the computational tools.</p>
-      </div>
+    <div class="photo-row three" data-set>
+        <figure><a class="shot" href="images/leadership/impact-1.jpg"><img src="images/w/leadership-impact-1-960.webp" srcset="images/w/leadership-impact-1-480.webp 480w, images/w/leadership-impact-1-960.webp 960w, images/w/leadership-impact-1-1400.webp 1400w" sizes="(max-width: 40rem) 92vw, 25rem" width="1400" height="1050" alt="The IMPACT mentor team together at a program event" loading="lazy" decoding="async"></a><figcaption>The mentor team. Coordinating this group (scheduling, onboarding, payroll) was the job.</figcaption></figure>
+        <figure><a class="shot" href="images/leadership/impact-2.jpg"><img src="images/w/leadership-impact-2-960.webp" srcset="images/w/leadership-impact-2-480.webp 480w, images/w/leadership-impact-2-960.webp 960w, images/w/leadership-impact-2-1400.webp 1400w" sizes="(max-width: 40rem) 92vw, 25rem" width="1400" height="1050" alt="Isaac with fellow students at a campus IMPACT event" loading="lazy" decoding="async"></a><figcaption>With mentees and mentors on campus.</figcaption></figure>
+        <figure><a class="shot" href="images/leadership/impact-3.jpg"><img src="images/w/leadership-impact-3-960.webp" srcset="images/w/leadership-impact-3-480.webp 480w, images/w/leadership-impact-3-960.webp 960w, images/w/leadership-impact-3-1290.webp 1290w" sizes="(max-width: 40rem) 92vw, 25rem" width="1290" height="876" alt="IMPACT students around a table at a seasonal program event" loading="lazy" decoding="async"></a><figcaption>A program event. Community building was half of what made the mentoring work.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="foot">
-    <span class="who">Isaac M. Morel Lopez</span>
-    <a href="mailto:isalopez182218@gmail.com">isalopez182218@gmail.com</a>
-    <a href="tel:+19295880333">(929) 588-0333</a>
-    <a href="https://www.linkedin.com/in/isaac-morel-25551a249/">LinkedIn</a>
-    <span class="rights">New York, NY</span>
+<!-- ==================== Background ==================== -->
+<section class="section" id="background">
+  <div class="wrap">
+    <div class="section-head"><h2>Background</h2></div>
+    <div class="split flip">
+      <div class="text">
+        <h3>Education</h3>
+        <h4>The City College of New York</h4>
+        <p>B.E. Mechanical Engineering, Grove School of Engineering. Expected June 2027, on the accelerated master&rsquo;s (4+1) track.</p>
+        <h4 style="margin-top:1.5rem">Borough of Manhattan Community College</h4>
+        <p>A.S. Engineering Science, Fall 2024. GPA 3.75.</p>
+        <h4 style="margin-top:1.5rem">Coursework</h4>
+        <p>Manufacturing, Systems Modeling, Analysis and Control, Mechanical Systems Design, Heat Transfer, Fluid Mechanics, Thermodynamics, Aero-Thermal-Fluids Lab, Engineering Materials, Mechanics of Materials, Mechatronics, Computer-Aided Design, Nuclear Reactor Design and Safety</p>
+        <p class="note" style="margin-top:1.25rem">Focus for graduate study: thermal-fluid and nuclear energy systems, with FEA and materials science as the computational tools.</p>
+      </div>
+      <table class="skills"><caption>Tools and methods</caption><tbody>
+        <tr><th scope="row">CAD and CAM</th><td>Autodesk Fusion (design, manufacture, generative design), SolidWorks, AutoCAD</td></tr>
+        <tr><th scope="row">Manufacturing</th><td>Manual mill, drill press, bandsaw, CNC programming and simulation, fixture design, FDM 3D printing, heat-set inserts</td></tr>
+        <tr><th scope="row">Tolerancing</th><td>GD&amp;T to ASME Y14.5-2018, worst-case and RSS stacks, process capability</td></tr>
+        <tr><th scope="row">Simulation</th><td>SolidWorks Simulation (static, buckling, drop test), SimScale CFD, SAP2000</td></tr>
+        <tr><th scope="row">Methods</th><td>Finite element analysis, mesh convergence, Goodman fatigue, Castigliano, Ashby selection, uncertainty analysis</td></tr>
+        <tr><th scope="row">Electronics</th><td>ESP32, Arduino, stepper and DC motor drivers, servo and sensor integration, thermal IR imaging</td></tr>
+        <tr><th scope="row">Programming</th><td>MATLAB, Python, C/C++, <span style="white-space:nowrap">G-code</span></td></tr>
+        <tr><th scope="row">Data and reports</th><td>Excel (advanced), QGIS, LaTeX, technical reporting</td></tr>
+        <tr><th scope="row">Languages</th><td>English, Spanish (native)</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Have a part that needs designing or making? Write to me.</h2>
+    <ul>
+      <li><a href="mailto:isalopez182218@gmail.com">isalopez182218@gmail.com</a></li>
+      <li><a href="tel:+19295880333">(929) 588-0333</a></li>
+      <li><a href="https://www.linkedin.com/in/isaac-morel-25551a249/">LinkedIn</a></li>
+      <li>New York, NY</li>
+    </ul>
   </div>
 </footer>
 
-
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lb-close" type="button" aria-label="Close">&times;</button>
-  <img id="lb-img" src="" alt="">
-  <div class="lb-cap" id="lb-cap"></div>
-</div>
-
-<script>
-/* Filter buttons: show only cards whose data-tags contains the chosen tag. */
-(function(){
-  var pills  = Array.prototype.slice.call(document.querySelectorAll('.pill'));
-  var cards  = Array.prototype.slice.call(document.querySelectorAll('#projects .card'));
-  pills.forEach(function(pill){
-    pill.addEventListener('click', function(){
-      var f = pill.getAttribute('data-filter');
-      pills.forEach(function(p){ p.setAttribute('aria-pressed', String(p === pill)); });
-      cards.forEach(function(c){
-        var tags = (c.getAttribute('data-tags') || '').split(/\s+/);
-        c.hidden = !(f === 'all' || tags.indexOf(f) !== -1);
-      });
-    });
-  });
-})();
-
-/* Lightbox: click a gallery thumbnail to see it full size. */
-(function(){
-  var lb = document.getElementById('lightbox');
-  if(!lb) return;
-  var img = document.getElementById('lb-img');
-  var cap = document.getElementById('lb-cap');
-  var last = null;
-
-  function open(btn){
-    last = btn;
-    img.src = btn.getAttribute('data-full');
-    img.alt = btn.querySelector('img') ? btn.querySelector('img').alt : '';
-    cap.innerHTML = btn.getAttribute('data-cap') || '';
-    lb.classList.add('on');
-    document.body.style.overflow = 'hidden';
-    lb.querySelector('.lb-close').focus();
-  }
-  function close(){
-    lb.classList.remove('on');
-    document.body.style.overflow = '';
-    img.src = '';
-    if(last) last.focus();
-  }
-
-  document.addEventListener('click', function(e){
-    var btn = e.target.closest ? e.target.closest('.shot') : null;
-    if(btn){ open(btn); return; }
-    if(e.target === lb || (e.target.closest && e.target.closest('.lb-close'))) close();
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && lb.classList.contains('on')) close();
-  });
-})();
-</script>
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
 </body>
 </html>
