@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicycle, checked twice | Isaac M. Morel Lopez</title>
+<meta name="description" content="A full bicycle modeled in SolidWorks, with every load-bearing part checked twice, once by hand and once by FEA, with the two results reconciled.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/bicycle.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bicycle, checked twice | Isaac M. Morel Lopez">
+<meta property="og:description" content="A full bicycle modeled in SolidWorks, with every load-bearing part checked twice, once by hand and once by FEA, with the two results reconciled.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/bicycle.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Bicycle, checked twice</h1>
+    <p class="lead">A full bicycle modeled in SolidWorks, with every load-bearing part checked twice, once by hand and once by FEA, with the two results reconciled.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+      <a href="#figures">The two frame models</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ME 37100, Computer-Aided Design</dd></div><div><dt>When</dt><dd>Spring 2026, individual</dd></div><div><dt>Tools</dt><dd>SolidWorks 2026, SolidWorks Simulation, MATLAB, Buckling &amp; drop test</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">Every component cleared its target</h2>
+      <div class="cols ">
+        <div class="text"><p>Every component cleared its target. The binding case was the wheel under impact at FoS &asymp; 1.08 against ultimate tensile strength; everything else landed comfortably above the FoS &ge; 2 yield target. Hand-calculation and FEA differences stayed inside the expected 2-D-versus-3-D gap, which confirmed both the load paths and the simulation setup.</p></div>
+        <div class="media"><figure><a class="shot plate" href="images/bike-assembly.jpg"><img src="images/w/bike-assembly-960.webp" srcset="images/w/bike-assembly-480.webp 480w, images/w/bike-assembly-960.webp 960w, images/w/bike-assembly-1500.webp 1500w" sizes="(max-width: 60rem) 92vw, 32rem" width="1500" height="1066" alt="SolidWorks render of the complete bicycle assembly" loading="lazy" decoding="async"></a><figcaption>The full assembly in SolidWorks 2026: frame, fork, drivetrain, wheels and cockpit, mated to confirm integration.</figcaption></figure></div>
+      </div>
+      <div class="data">            <table class="spec"><caption>Targets &amp; outcomes</caption><tbody><tr><td>Design rider mass</td><td>100 kg</td></tr>
+              <tr><td>Frame material</td><td>Ti-6Al-4V STA</td></tr>
+              <tr><td>Frame yield strength</td><td>827 MPa</td></tr>
+              <tr><td>Static FoS target</td><td>&ge; 2.0</td></tr>
+              <tr><td>Fork buckling target</td><td>BLF &ge; 4</td></tr>
+              <tr><td>Wheel drop height</td><td>150 mm</td></tr>
+              <tr><td>Worst case (rim)</td><td>FoS 1.08</td></tr></tbody></table></div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols method">
+        <div class="text"><h3>Problem</h3><p>Can a junior engineer, using only undergraduate beam theory, FEA, and materials selection, deliver a bicycle that safely carries a 100 kg rider? Success meant FoS &ge; 2 against yield on every static study, a buckling load factor &ge; 4 on the fork, and FoS &gt; 1 against ultimate strength for the rim under impact.</p></div>
+        <div class="media"><h3>Approach</h3><ul>
+            <li>Modeled frame, fork, handlebar, saddle and seatpost, drivetrain, and wheels on a real hardtail geometry (73&deg; head tube, 560 mm top tube, 980 mm wheelbase), then assembled them to confirm integration.</li>
+            <li>Redesigned the frame in Ti-6Al-4V STA for fatigue performance and corrosion immunity, keeping standard alloys elsewhere.</li>
+            <li>Wrote a 2-D plane-frame stiffness-matrix solver in MATLAB and ran it against the SolidWorks beam-element results to validate the FEA setup independently.</li>
+            <li>Matched the study type to the physics: static for most parts, Euler buckling for the compression-dominated fork, and a 150 mm drop test for the wheel, since curb strike is what actually sizes an aluminum rim.</li>
+          </ul></div>
+      </div>
+      <a class="turn" href="#figures"><span>Next</span> The two frame models <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="figures" aria-labelledby="figures-h">
+      <h2 id="figures-h" tabindex="-1">The two frame models</h2>
+      <div class="row " data-set><figure style="--r:1.618"><a class="shot plate" href="images/bike-frame-fea.png"><img src="images/w/bike-frame-fea-960.webp" srcset="images/w/bike-frame-fea-480.webp 480w, images/w/bike-frame-fea-960.webp 960w, images/w/bike-frame-fea-1500.webp 1500w" sizes="(max-width: 60rem) 92vw, 34rem" width="1500" height="927" alt="Finite element stress plot of the bicycle frame under rider load" loading="lazy" decoding="async"></a><figcaption>Frame FEA under the 100&nbsp;kg rider load.</figcaption></figure><figure style="--r:1.254"><a class="shot plate" href="images/bike-beam-model.png"><img src="images/w/bike-beam-model-785.webp" srcset="images/w/bike-beam-model-480.webp 480w, images/w/bike-beam-model-785.webp 785w" sizes="(max-width: 60rem) 92vw, 34rem" width="785" height="626" alt="MATLAB plot of the six-element beam model of the bicycle frame" loading="lazy" decoding="async"></a><figcaption>The MATLAB beam model used as the independent check.</figcaption></figure></div>
+      <a class="turn" href="turbine.html"><span>Next</span> Impulse turbine stage <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

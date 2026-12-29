@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cessna 172 wing section, CFD | Isaac M. Morel Lopez</title>
+<meta name="description" content="Five RANS simulations of the Cessna 172 wing profile, run at the aircraft&#x27;s own published flight conditions rather than arbitrary speeds.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/airfoil.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cessna 172 wing section, CFD | Isaac M. Morel Lopez">
+<meta property="og:description" content="Five RANS simulations of the Cessna 172 wing profile, run at the aircraft&#x27;s own published flight conditions rather than arbitrary speeds.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/airfoil.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Cessna 172 wing section, CFD</h1>
+    <p class="lead">Five RANS simulations of the Cessna 172 wing profile, run at the aircraft's own published flight conditions rather than arbitrary speeds.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+      <a href="#figures">Flow and pressure</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ME 43600, Aero-Thermal-Fluids Laboratory</dd></div><div><dt>When</dt><dd>Summer 2026, individual</dd></div><div><dt>Tools</dt><dd>SimScale, SolidWorks, RANS k&ndash;&omega; SST, Mesh convergence, Python</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">Lift followed speed squared to within 1%</h2>
+      <div class="cols ">
+        <div class="text"><p>Drag coefficient fell 21% across the Reynolds sweep (0.01963 &rarr; 0.01553) while lift coefficient stayed flat, so the dimensional forces tracked V&sup2; to within 1%: lift grew from 3.37 N to 40.71 N for a 3.47&times; speed increase, against a predicted 12.0&times;. Best L/D was 15.2.</p>
+            <p>The simulated lift-curve slope (&asymp;0.013/deg) sits well below the 2-D value (&asymp;0.11/deg). That is not an error: the model is a finite wing of aspect ratio 1 with free tips, and the measured drag rise above &alpha; = 0&deg; matches the induced-drag estimate C<sub>l</sub>&sup2;/&pi;AR to the same order, confirming the three-dimensional reading.</p></div>
+        <div class="media"><figure><a class="shot plate" href="images/cfd-velocity-cruise.png"><img src="images/w/cfd-velocity-cruise-960.webp" srcset="images/w/cfd-velocity-cruise-480.webp 480w, images/w/cfd-velocity-cruise-960.webp 960w, images/w/cfd-velocity-cruise-1000.webp 1000w" sizes="(max-width: 60rem) 92vw, 32rem" width="1000" height="563" alt="Velocity magnitude contour around the NACA 2412 airfoil at cruise" loading="lazy" decoding="async"></a><figcaption>Velocity magnitude at cruise (62.8 m/s, &alpha; = 0&deg;).</figcaption></figure></div>
+      </div>
+      <div class="data">            <table class="spec"><caption>Run matrix &amp; results</caption><tbody><tr><td>Mesh</td><td>2.8&times;10&#8310; cells</td></tr>
+              <tr><td>Reynolds range</td><td>3.2&times;10&#8309;&ndash;1.1&times;10&#8310;</td></tr>
+              <tr><td>C<sub>d</sub>, stall speed</td><td>0.01963</td></tr>
+              <tr><td>C<sub>d</sub>, V<sub>ne</sub></td><td>0.01553</td></tr>
+              <tr><td>C<sub>l</sub>, cruise</td><td>0.23604</td></tr>
+              <tr><td>C<sub>l</sub>, &alpha; = 10&deg;</td><td>0.35970</td></tr>
+              <tr><td>Best L/D</td><td>15.20</td></tr>
+              <tr><td>L/D at &alpha; = 10&deg;</td><td>4.98</td></tr>
+              <tr><td>Mach at V<sub>ne</sub></td><td>0.24</td></tr></tbody></table></div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols method">
+        <div class="text"><h3>Problem</h3><p>Characterize lift and drag on a rigid body in external flow, with convergence, force, pressure, velocity, and turbulence results reported for every run, on a cloud CFD account capped at ten simulations, so each setup had to be right the first time.</p></div>
+        <div class="media"><h3>Approach</h3><ul>
+            <li>Modeled the section in SolidWorks at c = 0.2 m, then caught an import error (normalized coordinates had come in at 1 mm chord) by measuring face area and diagonal, and corrected it with a uniform 200&times; scale.</li>
+            <li>Chose k&ndash;&omega; SST over k&ndash;&epsilon; because the &omega;-equation resolves the near-wall region, which governs adverse pressure gradient and separation onset on an airfoil approaching stall.</li>
+            <li>Set slip conditions on the outer domain walls: an airfoil flies in free air, so the standard no-slip road-surface example does not apply and would grow fictitious boundary layers on the domain boundary.</li>
+            <li>Imposed angle of attack at the inlet so geometry and mesh stayed identical across all five runs.</li>
+            <li>Validated against published two-dimensional NACA 2412 polars, then explained the disagreement instead of hiding it.</li>
+          </ul></div>
+      </div>
+      <a class="turn" href="#figures"><span>Next</span> Flow and pressure <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="figures" aria-labelledby="figures-h">
+      <h2 id="figures-h" tabindex="-1">Flow and pressure</h2>
+      <div class="row " data-set><figure style="--r:1.435"><a class="shot plate" href="images/cfd-velocity-aoa10.png"><img src="images/w/cfd-velocity-aoa10-960.webp" srcset="images/w/cfd-velocity-aoa10-480.webp 480w, images/w/cfd-velocity-aoa10-960.webp 960w, images/w/cfd-velocity-aoa10-1000.webp 1000w" sizes="(max-width: 60rem) 92vw, 34rem" width="1000" height="697" alt="Velocity contour at 10 degrees angle of attack" loading="lazy" decoding="async"></a><figcaption>&alpha; = 10&deg;, wake thickens.</figcaption></figure><figure style="--r:1.550"><a class="shot plate" href="images/cfd-pressure-cruise.png"><img src="images/w/cfd-pressure-cruise-960.webp" srcset="images/w/cfd-pressure-cruise-480.webp 480w, images/w/cfd-pressure-cruise-960.webp 960w, images/w/cfd-pressure-cruise-1000.webp 1000w" sizes="(max-width: 60rem) 92vw, 34rem" width="1000" height="645" alt="Static pressure field at cruise" loading="lazy" decoding="async"></a><figcaption>Static pressure, cruise.</figcaption></figure></div>
+      <a class="turn" href="bicycle.html"><span>Next</span> Bicycle, checked twice <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

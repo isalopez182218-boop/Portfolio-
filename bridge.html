@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tongue-depressor bridge | Isaac M. Morel Lopez</title>
+<meta name="description" content="Analysis first, construction second. The bridge held 152 lb against a 150 lb requirement, with no member failures.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/bridge.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tongue-depressor bridge | Isaac M. Morel Lopez">
+<meta property="og:description" content="Analysis first, construction second. The bridge held 152 lb against a 150 lb requirement, with no member failures.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/bridge.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Tongue-depressor bridge</h1>
+    <p class="lead">Analysis first, construction second. The bridge held 152 lb against a 150 lb requirement, with no member failures.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ESC 111, Elements of Engineering Design, BMCC</dd></div><div><dt>When</dt><dd>Fall 2023, team of 6</dd></div><div><dt>Tools</dt><dd>SAP2000, Truss analysis, Method of joints, Physical load testing</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">152 lb, and no member failed</h2>
+      <div class="cols ">
+        <div class="text"><p>Members 1 and 11&ndash;15 were identified as the compression members, a single stick was rated at 16.96 lb, and the analysis called for 117 sticks. Only one change was needed between analysis and built structure. Under test it carried 152 lb with no member failures, which made SAP2000's prediction as much the result as the bridge was.</p>            <table class="spec"><caption>Test record</caption><tbody><tr><td>Design load</td><td>150 lb</td></tr>
+              <tr><td>Load carried</td><td>152 lb</td></tr>
+              <tr><td>Member failures</td><td>0</td></tr>
+              <tr><td>Single-stick capacity</td><td>16.96 lb</td></tr>
+              <tr><td>Sticks required</td><td>117</td></tr>
+              <tr><td>Compression members</td><td>1, 11&ndash;15</td></tr></tbody></table></div>
+        <div class="media"><figure><a class="shot" href="images/bridge-load-test.jpg"><img src="images/w/bridge-load-test-948.webp" srcset="images/w/bridge-load-test-480.webp 480w, images/w/bridge-load-test-948.webp 948w" sizes="(max-width: 60rem) 92vw, 32rem" width="948" height="849" alt="The tongue-depressor bridge on its test rig with weight hanging from mid-span" loading="lazy" decoding="async"></a><figcaption>The load test. 152&nbsp;lb hanging at mid-span against a 150&nbsp;lb requirement, with no member failures.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols ">
+        <div class="text"><h3>Problem</h3><p>Design and build a bridge from tongue depressors, nuts, and bolts that carries a 150 lb load without any structural member breaking. The design had to be justified by analysis before a single stick was glued.</p><h3>Approach</h3><ul>
+            <li>Built the truss as individual frames in SAP2000 and read out the axial force in every member, using sign to separate tension from compression.</li>
+            <li>Studied how force distribution changes with member angle at constant applied load, and exploited geometric and load symmetry so the whole structure did not have to be scrutinized joint by joint.</li>
+            <li>Tested a single stick to establish its allowable force, then worked backward from the member forces to the number of sticks each member needed.</li>
+            <li>Carried the analysis through progressive stages (one-, two-, and three-bay trusses first), comparing theoretical against experimental forces before committing to the final geometry.</li>
+          </ul></div>
+        <div class="media"><figure><a class="shot" href="images/bridge-truss.jpg"><img src="images/w/bridge-truss-917.webp" srcset="images/w/bridge-truss-480.webp 480w, images/w/bridge-truss-917.webp 917w" sizes="(max-width: 60rem) 92vw, 32rem" width="917" height="1424" alt="Close-up of the bolted tongue-depressor truss members" loading="lazy" decoding="async"></a><figcaption>Bolted truss members.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="research.html"><span>Next</span> Published research <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

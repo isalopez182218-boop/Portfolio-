@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantilevered jib crane | Isaac M. Morel Lopez</title>
+<meta name="description" content="A 50 kN wall-mounted jib designed for ten years of service, and statically indeterminate, so the redundant reaction had to be recovered before anything could be sized.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/jib-crane.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cantilevered jib crane | Isaac M. Morel Lopez">
+<meta property="og:description" content="A 50 kN wall-mounted jib designed for ten years of service, and statically indeterminate, so the redundant reaction had to be recovered before anything could be sized.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/jib-crane.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Cantilevered jib crane</h1>
+    <p class="lead">A 50 kN wall-mounted jib designed for ten years of service, and statically indeterminate, so the redundant reaction had to be recovered before anything could be sized.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ME 47200, Mechanical Systems Design</dd></div><div><dt>When</dt><dd>Spring 2026, team of 2</dd></div><div><dt>Tools</dt><dd>Shigley method, Castigliano, Goodman fatigue, SolidWorks Simulation, LaTeX</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">Both checks clear at 50 kN</h2>
+      <div class="wide"><figure><a class="shot plate" href="images/jib-crane-fea.png"><img src="images/w/jib-crane-fea-960.webp" srcset="images/w/jib-crane-fea-480.webp 480w, images/w/jib-crane-fea-960.webp 960w, images/w/jib-crane-fea-1600.webp 1600w" sizes="(max-width: 60rem) 92vw, 60rem" width="1800" height="310" alt="Von Mises stress along the jib beam, peak at the cable support" loading="lazy" decoding="async"></a><figcaption>FEM von Mises along the beam. The peak sits at the cable support, not the wall, exactly where the hand calculation put it, and the section that sized the member.</figcaption></figure></div>
+      <p>A UB 356 &times; 171 &times; 51 section clears both checks (n<sub>y</sub> = 1.67 static, n<sub>f</sub> = 1.76 Goodman). Hand calculation and FEM agreed to 0.5% at the critical section on a mesh converged to 1.5%. A deliberate sabotage run with the cable removed produced &sigma;<sub>VM</sub> &asymp; 500 MPa and 200 mm of tip deflection, confirming the cable is doing exactly what the analysis said.</p>
+      <div class="data">            <table class="spec"><caption>Design summary</caption><tbody><tr><td>Load</td><td>50 kN</td></tr>
+              <tr><td>Material</td><td>AISI 1020 HR</td></tr>
+              <tr><td>Design life</td><td>91,250 cycles</td></tr>
+              <tr><td>Cable tension</td><td>87.5 kN</td></tr>
+              <tr><td>Critical moment</td><td>100 kN&middot;m</td></tr>
+              <tr><td>Section</td><td>UB 356&times;171&times;51</td></tr>
+              <tr><td>Static FoS</td><td>1.67</td></tr>
+              <tr><td>Fatigue FoS</td><td>1.76</td></tr>
+              <tr><td>Fillet weld</td><td>8 mm</td></tr>
+              <tr><td>Bolts</td><td>4 &times; M20 Gr 8.8</td></tr>
+              <tr><td>Hand calc vs FEM</td><td>0.5%</td></tr></tbody></table></div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols method">
+        <div class="text"><h3>Problem</h3><p>Size a cable-supported cantilever jib to lift 50 kN through 25 fully loaded cycles a day for ten years (91,250 cycles) at a factor of safety of 1.5 against both yielding and fatigue, then design the weld and bolt group that carries it into the wall.</p></div>
+        <div class="media"><h3>Approach</h3><ul>
+            <li>Recognized the structure as statically indeterminate to degree 1, took the cable tension as the redundant, and solved it by Castigliano superposition, giving T = 87.5 kN, larger than the load itself, which forces the wall to anchor the beam <em>down</em> at 37.5 kN.</li>
+            <li>Placed the load at the free end as the deliberate worst case, then found the critical section at the cable rather than at the wall.</li>
+            <li>Ran the fatigue check in the finite-life regime with Marin factors, deriving the size factor through the equivalent-diameter approach for a non-rotating I-beam in bending.</li>
+            <li>Checked the weld for fatigue as well as yield: a 5 mm fillet passes statically but fails fatigue at n = 1.11, so the specification went to 8 mm.</li>
+          </ul></div>
+      </div>
+      <a class="turn" href="airfoil.html"><span>Next</span> Cessna 172 wing section, CFD <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

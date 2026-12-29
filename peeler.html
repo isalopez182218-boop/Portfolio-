@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Power Line Peeler | Isaac M. Morel Lopez</title>
+<meta name="description" content="A clamp-on machine that strips the insulation off power cable. Senior design project sponsored by General Dynamics Mission Systems.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/peeler.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Automated Power Line Peeler | Isaac M. Morel Lopez">
+<meta property="og:description" content="A clamp-on machine that strips the insulation off power cable. Senior design project sponsored by General Dynamics Mission Systems.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/peeler.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/jsm/"}}</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Automated Power Line Peeler</h1>
+    <p class="lead">A clamp-on machine that strips the insulation off power cable, a job that is done by hand today. It is my senior design project.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#overview" aria-current="true">Overview</a>
+      <a href="#mechanism">How it works</a>
+      <a href="#numbers">What the numbers changed</a>
+      <a href="#electronics">Electronics and firmware</a>
+      <a href="#model">Turn the model</a>
+      <a href="#photographs">Photographs</a>
+    </nav>
+
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h" tabindex="-1">From model to machine</h2>
+      <div class="pair fill" data-set><figure><a class="shot plate" href="images/aplp/cad-v4-iso.jpg" style="--r:1.4"><img src="images/w/aplp-cad-v4-iso-960.webp" srcset="images/w/aplp-cad-v4-iso-480.webp 480w, images/w/aplp-cad-v4-iso-960.webp 960w, images/w/aplp-cad-v4-iso-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 32rem" width="1400" height="1195" alt="Fusion model of the full machine" loading="lazy" decoding="async"></a><figcaption>Designed: the full machine in Fusion, with a vise at each end.</figcaption></figure><figure><a class="shot" href="images/aplp/rig-housing.jpg" style="--r:1.4"><img src="images/w/aplp-rig-housing-960.webp" srcset="images/w/aplp-rig-housing-480.webp 480w, images/w/aplp-rig-housing-960.webp 960w, images/w/aplp-rig-housing-1500.webp 1500w" sizes="(max-width: 60rem) 92vw, 32rem" width="1500" height="1440" alt="The bench rig with the red ring housing fitted" loading="lazy" decoding="async"></a><figcaption>Built: the bench rig, with the ring housing fitted.</figcaption></figure></div>
+      <dl class="facts"><div><dt>My work</dt><dd>CAD, gear and feed design, 3D printing, electronics, firmware and calculations</dd></div><div><dt>Project</dt><dd>ME 473 Senior Design, six students, advised by Prof. Ali Sadegh, sponsored by General Dynamics Mission Systems</dd></div><div><dt>Requirement</dt><dd>Cable from 3/4 to 2 in, up to 1/2 in of insulation over 6 in, inside 6 &times; 6 &times; 12 in, 20 lb and 500 W</dd></div><div><dt>Status</dt><dd>Bench rig assembled in December 2026. Cutting trials on the rig come next, in spring 2027.</dd></div></dl>
+      <a class="turn" href="#mechanism"><span>Next</span> How it works <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="mechanism" aria-labelledby="mechanism-h">
+      <h2 id="mechanism-h" tabindex="-1">How it works</h2>
+      <div class="cols ">
+        <div class="text"><p>A C-shaped ring gear drops over the cable through its open side. Two belt-linked pinions drive it, spaced so that one is always in mesh while the gap passes the other.</p>
+          <p>A carbide insert rides on the ring. As the ring turns, a lead screw feeds the carriage 0.4 mm per turn, so the insulation comes off as one long strip.</p>
+          <table class="spec"><caption>Bench rig</caption><tbody>
+            <tr><td>Ring gear</td><td>72 teeth, open on one side</td></tr>
+            <tr><td>Drive</td><td>Two 14-tooth pinions, 5.14:1, GT2 belt</td></tr>
+            <tr><td>Feed</td><td>NEMA 17, Tr8&times;2 lead screw, &Oslash;12 mm rods</td></tr>
+            <tr><td>Control</td><td>ESP32, BTS7960 and DRV8825 drivers</td></tr>
+          </tbody></table></div>
+        <div class="media"><figure><a class="shot" href="images/aplp/ring-carrier.jpg"><img src="images/w/aplp-ring-carrier-960.webp" srcset="images/w/aplp-ring-carrier-480.webp 480w, images/w/aplp-ring-carrier-960.webp 960w, images/w/aplp-ring-carrier-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 32rem" width="1400" height="1500" alt="Ring gear on its carrier plate with V-groove rollers and linear bearings" loading="lazy" decoding="async"></a><figcaption>The ring on its carrier. V-groove rollers hold it on center; the black housings are linear bearings.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="#numbers"><span>Next</span> What the numbers changed <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="numbers" aria-labelledby="numbers-h">
+      <h2 id="numbers-h" tabindex="-1">What the numbers changed</h2>
+      <div class="cols ">
+        <div class="text"><p>I checked every load path by calculation. The mechanics had margin almost everywhere. Two results were bad news, and both changed the design.</p>
+          <p><strong>Depth.</strong> Setting the depth from the frame would leave the wall off by 0.15 to 0.25 mm, against a target of 0.127 mm. So a small wheel now rides on the cable next to the insert and sets the depth from the cable itself.</p>
+          <p><strong>Time.</strong> A full strip takes about 23 kJ of cutting energy, and the first ring motor delivers roughly 1.1 W to the ring, which means hours per cable. A faster ring at 300 rpm brings the estimate down to 12 to 25 minutes, so the full machine needs one.</p>
+          <p class="note">Cutting force here is a textbook value for polyethylene. The first cutting trial will replace it with a measured one.</p></div>
+        <div class="media"><div class="scroll-x"><table>
+          <thead><tr><th scope="col">Check</th><th scope="col" class="num">Calculated</th><th scope="col" class="num">Limit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ring torque</th><td class="num">0.20 N&middot;m</td><td class="num">0.51 N&middot;m</td></tr>
+            <tr><th scope="row">Gear root stress, running</th><td class="num">0.7 MPa</td><td class="num">10 MPa</td></tr>
+            <tr><th scope="row">Belt load per tooth</th><td class="num">2.1 N</td><td class="num">6.2 N</td></tr>
+            <tr><th scope="row">Lead screw torque</th><td class="num">64 N&middot;mm</td><td class="num">160 N&middot;mm</td></tr>
+            <tr><th scope="row">Power, typical and peak</th><td class="num">109 W, 206 W</td><td class="num">500 W</td></tr>
+            <tr class="key"><th scope="row">Remaining wall, depth set from the frame</th><td class="num">0.15 to 0.25 mm</td><td class="num">0.127 mm</td></tr>
+          </tbody></table></div></div>
+      </div>
+      <a class="turn" href="#electronics"><span>Next</span> Electronics and firmware <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="electronics" aria-labelledby="electronics-h">
+      <h2 id="electronics-h" tabindex="-1">Electronics and firmware</h2>
+      <div class="cols ">
+        <div class="text"><p>An ESP32 runs two channels: an H-bridge for the ring motor and a stepper driver for the feed. It takes short typed commands over USB, ramps the ring up gently, stops the carriage at its travel limits, and ties the feed to ring speed during a cut.</p>
+          <p>I brought up each motor on its own before the two shared a board, and simulated the firmware on a PC before its first run on hardware.</p>
+          <p><a href="https://isalopez182218-boop.github.io/APLP-capstone-/">Read the full project record</a></p></div>
+        <div class="media"><div class="pair fill" data-set><figure><a class="shot" href="images/aplp/esp32-stepper-board.jpg" style="--r:0.8"><img src="images/w/aplp-esp32-stepper-board-960.webp" srcset="images/w/aplp-esp32-stepper-board-480.webp 480w, images/w/aplp-esp32-stepper-board-960.webp 960w, images/w/aplp-esp32-stepper-board-1193.webp 1193w" sizes="(max-width: 60rem) 92vw, 18rem" width="1193" height="1400" alt="ESP32 on a breadboard wired to a stepper driver and NEMA 17 motors" loading="lazy" decoding="async"></a><figcaption>Feed motor and stepper driver wired to the ESP32.</figcaption></figure><figure><a class="shot" href="images/aplp/ring-test-lab.jpg" style="--r:0.8"><img src="images/w/aplp-ring-test-lab-960.webp" srcset="images/w/aplp-ring-test-lab-480.webp 480w, images/w/aplp-ring-test-lab-960.webp 960w, images/w/aplp-ring-test-lab-1194.webp 1194w" sizes="(max-width: 60rem) 92vw, 18rem" width="1194" height="1400" alt="Motor driver and gearmotor on a bench power supply" loading="lazy" decoding="async"></a><figcaption>Ring motor on its driver at 12&nbsp;V.</figcaption></figure></div></div>
+      </div>
+      <a class="turn" href="#model"><span>Next</span> Turn the model <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="model" aria-labelledby="model-h">
+      <h2 id="model-h" tabindex="-1">Turn the model yourself</h2>
+      <p class="under wide-text">Drag to turn it, and point at a part for its name. This is the October 2026 study, which cut with a small powered wheel. The current head uses a carbide insert; the ring, pinions and rollers carried over.</p>
+      <div class="model" id="viewer" data-model="model/rotary-rev-d.glb">
+        <canvas aria-label="3D model of the rotating module" tabindex="0"></canvas>
+        <p class="model-state" role="status">Loading the model</p>
+        <div class="model-bar" hidden>
+          <p class="part" aria-live="polite"><b>Point at a part</b> <span></span></p>
+          <label>Turn the ring <input type="range" min="-180" max="180" value="0" step="1"></label>
+          <button class="button line" type="button">Reset view</button>
+        </div>
+      </div>
+      <a class="turn" href="#photographs"><span>Next</span> Photographs <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="photographs" aria-labelledby="photographs-h">
+      <h2 id="photographs-h" tabindex="-1">The build in 41 pictures</h2>
+      <div class="gallery"><div class="set"><h3>Model <span>Autodesk Fusion</span></h3><div class="thumbs" data-set>
+            <a class="shot plate" href="images/aplp/cad-v4-iso.jpg" data-caption="Full machine, Fusion model v4, November 2026."><img src="images/w/aplp-cad-v4-iso-960.webp" srcset="images/w/aplp-cad-v4-iso-480.webp 480w, images/w/aplp-cad-v4-iso-960.webp 960w, images/w/aplp-cad-v4-iso-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1195" alt="Fusion model of the full machine: frame, two rods, carriage and split ring gear" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-v4-side.jpg" data-caption="Side view. The carriage travels between the two end plates."><img src="images/w/aplp-cad-v4-side-960.webp" srcset="images/w/aplp-cad-v4-side-480.webp 480w, images/w/aplp-cad-v4-side-960.webp 960w, images/w/aplp-cad-v4-side-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="716" alt="Side view of the machine model" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-v4-ring-rear.jpg" data-caption="Back of the carriage: belt drive to both pinions."><img src="images/w/aplp-cad-v4-ring-rear-960.webp" srcset="images/w/aplp-cad-v4-ring-rear-480.webp 480w, images/w/aplp-cad-v4-ring-rear-960.webp 960w, images/w/aplp-cad-v4-ring-rear-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="934" alt="Rear of the carriage showing the belt, pulleys and motor" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-mech7-front.jpg" data-caption="Cutting head, front view. Two spring rollers press the cable up against the follower shoe."><img src="images/w/aplp-cad-mech7-front-924.webp" srcset="images/w/aplp-cad-mech7-front-480.webp 480w, images/w/aplp-cad-mech7-front-924.webp 924w" sizes="(max-width: 40rem) 30vw, 10rem" width="924" height="819" alt="Front view of the cutting head with one insert station and two roller stations" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-mech7-iso.jpg" data-caption="Cutting head on the ring, closed on a 29.5 mm practice cable."><img src="images/w/aplp-cad-mech7-iso-960.webp" srcset="images/w/aplp-cad-mech7-iso-480.webp 480w, images/w/aplp-cad-mech7-iso-960.webp 960w, images/w/aplp-cad-mech7-iso-1184.webp 1184w" sizes="(max-width: 40rem) 30vw, 10rem" width="1184" height="960" alt="Cutting head on the ring gear around a cable" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-insert-station.jpg" data-caption="Insert station: linear rail, constant-force spring and carbide insert."><img src="images/w/aplp-cad-insert-station-960.webp" srcset="images/w/aplp-cad-insert-station-480.webp 480w, images/w/aplp-cad-insert-station-960.webp 960w, images/w/aplp-cad-insert-station-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Close-up of the insert station with its linear rail and spring spool" loading="lazy" decoding="async"></a>
+            <a class="shot plate" href="images/aplp/cad-insert-on-ring.jpg" data-caption="An earlier insert module on the same ring."><img src="images/w/aplp-cad-insert-on-ring-960.webp" srcset="images/w/aplp-cad-insert-on-ring-480.webp 480w, images/w/aplp-cad-insert-on-ring-960.webp 960w, images/w/aplp-cad-insert-on-ring-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="963" alt="An earlier insert module mounted on the ring gear" loading="lazy" decoding="async"></a>
+          </div></div><div class="set"><h3>Printed parts <span>Bambu Lab P2S</span></h3><div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/ring-inserts.jpg" data-caption="The 72-tooth ring with brass heat-set inserts for the tool stations."><img src="images/w/aplp-ring-inserts-960.webp" srcset="images/w/aplp-ring-inserts-480.webp 480w, images/w/aplp-ring-inserts-960.webp 960w, images/w/aplp-ring-inserts-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Orange split ring gear with brass heat-set inserts" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-carrier.jpg" data-caption="Ring on its carrier: V-groove rollers hold the rib, linear bearings ride the rods."><img src="images/w/aplp-ring-carrier-960.webp" srcset="images/w/aplp-ring-carrier-480.webp 480w, images/w/aplp-ring-carrier-960.webp 960w, images/w/aplp-ring-carrier-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1500" alt="Ring gear standing on its carrier plate with V-groove rollers and linear bearings" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-pinions.jpg" data-caption="Motion test on two pinions. One stays in mesh while the gap passes the other."><img src="images/w/aplp-ring-pinions-960.webp" srcset="images/w/aplp-ring-pinions-480.webp 480w, images/w/aplp-ring-pinions-960.webp 960w, images/w/aplp-ring-pinions-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1120" alt="Ring gear engaged with two pinions during a motion test" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-ring-plate.jpg" data-caption="Laying out the drive motor, pulleys and pinion bearings on the ring plate."><img src="images/w/aplp-proto-ring-plate-960.webp" srcset="images/w/aplp-proto-ring-plate-480.webp 480w, images/w/aplp-proto-ring-plate-960.webp 960w, images/w/aplp-proto-ring-plate-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1236" alt="Ring plate laid flat with motor, belt pulleys and bearings" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-printed-ring.jpg" data-caption="Printed ring, pinions and an early frame part."><img src="images/w/aplp-mfg-printed-ring-960.webp" srcset="images/w/aplp-mfg-printed-ring-480.webp 480w, images/w/aplp-mfg-printed-ring-960.webp 960w, images/w/aplp-mfg-printed-ring-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Printed ring gear, pinions and a blue frame part on a table" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-frame-plates.jpg" data-caption="End plates set out at their spacing."><img src="images/w/aplp-mfg-frame-plates-960.webp" srcset="images/w/aplp-mfg-frame-plates-480.webp 480w, images/w/aplp-mfg-frame-plates-960.webp 960w, images/w/aplp-mfg-frame-plates-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Two blue printed end plates against a steel rule" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-frame-rods.jpg" data-caption="Checking rod length against the end plate."><img src="images/w/aplp-mfg-frame-rods-960.webp" srcset="images/w/aplp-mfg-frame-rods-480.webp 480w, images/w/aplp-mfg-frame-rods-960.webp 960w, images/w/aplp-mfg-frame-rods-1050.webp 1050w" sizes="(max-width: 40rem) 30vw, 10rem" width="1050" height="1400" alt="Steel rods laid next to an end plate and a tape measure" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/legacy-gearbox.jpg" data-caption="An all-gear drive housing, printed before the belt drive replaced it."><img src="images/w/aplp-legacy-gearbox-960.webp" srcset="images/w/aplp-legacy-gearbox-480.webp 480w, images/w/aplp-legacy-gearbox-960.webp 960w, images/w/aplp-legacy-gearbox-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1082" alt="Red printed housing holding an orange ring and idler gears" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/legacy-ring-gear.jpg" data-caption="An early ring, before the V-rib and roller support."><img src="images/w/aplp-legacy-ring-gear-960.webp" srcset="images/w/aplp-legacy-ring-gear-480.webp 480w, images/w/aplp-legacy-ring-gear-960.webp 960w, images/w/aplp-legacy-ring-gear-1050.webp 1050w" sizes="(max-width: 40rem) 30vw, 10rem" width="1050" height="1400" alt="An early split ring gear standing upright" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/mfg-printing.jpg" data-caption="A ring plate that came off the bed in its first layers."><img src="images/w/aplp-mfg-printing-960.webp" srcset="images/w/aplp-mfg-printing-480.webp 480w, images/w/aplp-mfg-printing-960.webp 960w, images/w/aplp-mfg-printing-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1382" alt="A failed first layer in green filament on the printer bed" loading="lazy" decoding="async"></a>
+          </div></div><div class="set"><h3>Assembly <span>Frame, feed and ring</span></h3><div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/rig-ring.jpg" data-caption="The rig with ring, rods, lead screw and feed motor in place."><img src="images/w/aplp-rig-ring-960.webp" srcset="images/w/aplp-rig-ring-480.webp 480w, images/w/aplp-rig-ring-960.webp 960w, images/w/aplp-rig-ring-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1340" alt="Bench rig with steel rods, lead screw, stepper motor and split ring gear" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-housing.jpg" data-caption="The same rig with the ring housing fitted."><img src="images/w/aplp-rig-housing-960.webp" srcset="images/w/aplp-rig-housing-480.webp 480w, images/w/aplp-rig-housing-960.webp 960w, images/w/aplp-rig-housing-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1440" alt="Bench rig with the red ring housing fitted over the gear" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-vise.jpg" data-caption="End view: the V-jaw vise that will hold the cable."><img src="images/w/aplp-rig-vise-960.webp" srcset="images/w/aplp-rig-vise-480.webp 480w, images/w/aplp-rig-vise-960.webp 960w, images/w/aplp-rig-vise-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1320" alt="End view of the rig showing the V-jaw vise" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-lab.jpg" data-caption="Driving the lead screw from a gearmotor on the lab bench."><img src="images/w/aplp-rig-lab-960.webp" srcset="images/w/aplp-rig-lab-480.webp 480w, images/w/aplp-rig-lab-960.webp 960w, images/w/aplp-rig-lab-1500.webp 1500w" sizes="(max-width: 40rem) 30vw, 10rem" width="1500" height="1520" alt="Carrier plate on the frame with a gearmotor coupled to the lead screw" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-plate-screw.jpg" data-caption="Carrier plate on its rods, with the lead screw and brass nut fitted."><img src="images/w/aplp-rig-plate-screw-960.webp" srcset="images/w/aplp-rig-plate-screw-480.webp 480w, images/w/aplp-rig-plate-screw-960.webp 960w, images/w/aplp-rig-plate-screw-1460.webp 1460w" sizes="(max-width: 40rem) 30vw, 10rem" width="1460" height="1100" alt="Carrier plate on two rods with the lead screw and brass nut" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/rig-lead-screw.jpg" data-caption="Ring module on the rods, feed side finished."><img src="images/w/aplp-rig-lead-screw-917.webp" srcset="images/w/aplp-rig-lead-screw-480.webp 480w, images/w/aplp-rig-lead-screw-917.webp 917w" sizes="(max-width: 40rem) 30vw, 10rem" width="917" height="476" alt="Rig seen from above with the ring module and lead screw" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-assembled.jpg" data-caption="Bench prototype with the controller boards on top."><img src="images/w/aplp-proto-assembled-960.webp" srcset="images/w/aplp-proto-assembled-480.webp 480w, images/w/aplp-proto-assembled-960.webp 960w, images/w/aplp-proto-assembled-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Bench prototype with controller boards on top" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-side.jpg" data-caption="Side view: feed stepper, lead screw and V-block cable holders."><img src="images/w/aplp-proto-side-960.webp" srcset="images/w/aplp-proto-side-480.webp 480w, images/w/aplp-proto-side-960.webp 960w, images/w/aplp-proto-side-1166.webp 1166w" sizes="(max-width: 40rem) 30vw, 10rem" width="1166" height="1400" alt="Side view of the bench prototype" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-frame-ring.jpg" data-caption="First fit of the feed stepper on the end plate."><img src="images/w/aplp-proto-frame-ring-960.webp" srcset="images/w/aplp-proto-frame-ring-480.webp 480w, images/w/aplp-proto-frame-ring-960.webp 960w, images/w/aplp-proto-frame-ring-1346.webp 1346w" sizes="(max-width: 40rem) 30vw, 10rem" width="1346" height="1400" alt="Frame and ring with the stepper fitted at one end" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/proto-ring-rods.jpg" data-caption="Carrier on its linear bearings before the drive was added."><img src="images/w/aplp-proto-ring-rods-960.webp" srcset="images/w/aplp-proto-ring-rods-480.webp 480w, images/w/aplp-proto-ring-rods-960.webp 960w, images/w/aplp-proto-ring-rods-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Carrier plate on two steel rods between black end plates" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-stepper.jpg" data-caption="Feed stepper in its printed mount."><img src="images/w/aplp-elec-stepper-960.webp" srcset="images/w/aplp-elec-stepper-480.webp 480w, images/w/aplp-elec-stepper-960.webp 960w, images/w/aplp-elec-stepper-1312.webp 1312w" sizes="(max-width: 40rem) 30vw, 10rem" width="1312" height="1400" alt="Stepper motor in its printed end-plate mount" loading="lazy" decoding="async"></a>
+          </div></div><div class="set"><h3>Electronics <span>Power, drivers, control</span></h3><div class="thumbs" data-set>
+            <a class="shot" href="images/aplp/esp32-stepper-board.jpg" data-caption="ESP32 and stepper driver wired to the feed motor."><img src="images/w/aplp-esp32-stepper-board-960.webp" srcset="images/w/aplp-esp32-stepper-board-480.webp 480w, images/w/aplp-esp32-stepper-board-960.webp 960w, images/w/aplp-esp32-stepper-board-1193.webp 1193w" sizes="(max-width: 40rem) 30vw, 10rem" width="1193" height="1400" alt="ESP32, stepper driver and two NEMA 17 motors on a bench" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/lab-wiring.jpg" data-caption="Feed-axis bring-up in the lab."><img src="images/w/aplp-lab-wiring-960.webp" srcset="images/w/aplp-lab-wiring-480.webp 480w, images/w/aplp-lab-wiring-960.webp 960w, images/w/aplp-lab-wiring-1105.webp 1105w" sizes="(max-width: 40rem) 30vw, 10rem" width="1105" height="1400" alt="Breadboard, stepper driver and NEMA 17 motor in the lab" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/esp32-breadboard.jpg" data-caption="Controller and driver harness, ready to move to the rig."><img src="images/w/aplp-esp32-breadboard-960.webp" srcset="images/w/aplp-esp32-breadboard-480.webp 480w, images/w/aplp-esp32-breadboard-960.webp 960w, images/w/aplp-esp32-breadboard-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="ESP32 on a breadboard with the driver harness" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-test-lab.jpg" data-caption="Ring motor on the BTS7960 driver at 12 V, current-limited to 1.5 A."><img src="images/w/aplp-ring-test-lab-960.webp" srcset="images/w/aplp-ring-test-lab-480.webp 480w, images/w/aplp-ring-test-lab-960.webp 960w, images/w/aplp-ring-test-lab-1194.webp 1194w" sizes="(max-width: 40rem) 30vw, 10rem" width="1194" height="1400" alt="BTS7960 driver and gearmotor on a bench supply reading 12 volts" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/ring-test-home.jpg" data-caption="First ring motor test: ESP32, BTS7960 driver and gearmotor."><img src="images/w/aplp-ring-test-home-960.webp" srcset="images/w/aplp-ring-test-home-480.webp 480w, images/w/aplp-ring-test-home-960.webp 960w, images/w/aplp-ring-test-home-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="746" alt="Power supply, ESP32, BTS7960 driver and gearmotor" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/bts7960-terminals.jpg" data-caption="Motor power enters at the screw terminals, never through the breadboard."><img src="images/w/aplp-bts7960-terminals-960.webp" srcset="images/w/aplp-bts7960-terminals-480.webp 480w, images/w/aplp-bts7960-terminals-960.webp 960w, images/w/aplp-bts7960-terminals-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="788" alt="Screw terminals on the motor driver" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-terminals.jpg" data-caption="Power supply terminals: mains on the right, motor power on the left."><img src="images/w/aplp-psu-terminals-960.webp" srcset="images/w/aplp-psu-terminals-480.webp 480w, images/w/aplp-psu-terminals-960.webp 960w, images/w/aplp-psu-terminals-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Terminals of a metal-cased power supply" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-24v-meter.jpg" data-caption="Checking a 24 V supply before connecting anything to it: 23.93 V."><img src="images/w/aplp-psu-24v-meter-795.webp" srcset="images/w/aplp-psu-24v-meter-480.webp 480w, images/w/aplp-psu-24v-meter-795.webp 795w" sizes="(max-width: 40rem) 30vw, 10rem" width="795" height="1060" alt="Multimeter reading 23.93 volts DC" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/psu-24v.jpg" data-caption="The 24 V supply on test leads."><img src="images/w/aplp-psu-24v-960.webp" srcset="images/w/aplp-psu-24v-480.webp 480w, images/w/aplp-psu-24v-960.webp 960w, images/w/aplp-psu-24v-1240.webp 1240w" sizes="(max-width: 40rem) 30vw, 10rem" width="1240" height="1020" alt="Small metal-cased power supply with test leads" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-driver.jpg" data-caption="DRV8825 stepper driver for the feed axis."><img src="images/w/aplp-elec-driver-960.webp" srcset="images/w/aplp-elec-driver-480.webp 480w, images/w/aplp-elec-driver-960.webp 960w, images/w/aplp-elec-driver-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1244" alt="Small stepper driver board held between two fingers" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/feed-stepper.jpg" data-caption="NEMA 17 feed motor."><img src="images/w/aplp-feed-stepper-960.webp" srcset="images/w/aplp-feed-stepper-480.webp 480w, images/w/aplp-feed-stepper-960.webp 960w, images/w/aplp-feed-stepper-1249.webp 1249w" sizes="(max-width: 40rem) 30vw, 10rem" width="1249" height="1400" alt="NEMA 17 stepper motor next to a screwdriver" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/elec-motors.jpg" data-caption="Motors salvaged from old printers, tried before the 37 mm gearmotor was chosen."><img src="images/w/aplp-elec-motors-960.webp" srcset="images/w/aplp-elec-motors-480.webp 480w, images/w/aplp-elec-motors-960.webp 960w, images/w/aplp-elec-motors-1400.webp 1400w" sizes="(max-width: 40rem) 30vw, 10rem" width="1400" height="1050" alt="Three small DC motors on a workbench" loading="lazy" decoding="async"></a>
+            <a class="shot" href="images/aplp/tests-bench.jpg" data-caption="The electronics bench used to bring up the drivers."><img src="images/w/aplp-tests-bench-960.webp" srcset="images/w/aplp-tests-bench-480.webp 480w, images/w/aplp-tests-bench-960.webp 960w, images/w/aplp-tests-bench-1235.webp 1235w" sizes="(max-width: 40rem) 30vw, 10rem" width="1235" height="1400" alt="Electronics bench with supplies, an oscilloscope and a wired breadboard" loading="lazy" decoding="async"></a>
+          </div></div></div>
+      <a class="turn" href="manufacturing.html"><span>Next</span> Manufacturing <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

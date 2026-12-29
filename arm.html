@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-axis robotic arm | Isaac M. Morel Lopez</title>
+<meta name="description" content="Scripting a six-servo arm to move a cube between defined positions, then deriving the mapping between the arm&#x27;s own coordinates and physical space.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/arm.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Six-axis robotic arm | Isaac M. Morel Lopez">
+<meta property="og:description" content="Scripting a six-servo arm to move a cube between defined positions, then deriving the mapping between the arm&#x27;s own coordinates and physical space.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/arm.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Six-axis robotic arm</h1>
+    <p class="lead">Scripting a six-servo arm to move a cube between defined positions, then deriving the mapping between the arm's own coordinates and physical space.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ESC 111, Elements of Engineering Design, BMCC</dd></div><div><dt>When</dt><dd>Fall 2023, team of 4</dd></div><div><dt>Tools</dt><dd>6-DOF arm, Macro scripting, Servo calibration, Kinematics</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">Reliable once the motion was taught</h2>
+      <div class="cols ">
+        <div class="text"><p>The task completed reliably with the manually taught script. The real lesson was redundancy: the same end position is reachable through more than one combination of joint angles, so precision came down to which combination you chose, not to the code being complicated.</p>            <table class="spec"><caption>Scope</caption><tbody><tr><td>Degrees of freedom</td><td>6</td></tr>
+              <tr><td>Task</td><td>Pick &amp; place, 2 targets</td></tr>
+              <tr><td>Methods compared</td><td>Taught vs coded</td></tr>
+              <tr><td>Coordinate work</td><td>Robot &harr; physical</td></tr>
+              <tr><td>Validation</td><td>Envelope &cap; Oxy, XZ</td></tr></tbody></table></div>
+        <div class="media"><figure><a class="shot plate" href="images/robotic-arm.jpg"><img src="images/w/robotic-arm-688.webp" srcset="images/w/robotic-arm-480.webp 480w, images/w/robotic-arm-688.webp 688w" sizes="(max-width: 60rem) 92vw, 32rem" width="688" height="533" alt="The six-servo robotic arm gripping a wooden cube mid pick-and-place" loading="lazy" decoding="async"></a><figcaption>The arm holding the cube at the pick position. The same end point is reachable through more than one set of joint angles. Choosing which was the hard part.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols ">
+        <div class="text"><h3>Problem</h3><p>Drive a six-servo robotic arm to pick up a cube and place it at two different positions from a calibrated zero pose. Separately, establish the relationship between robot coordinates and physical coordinates, and validate the formula relating Z to X and Y.</p><h3>Approach</h3><ul>
+            <li>Calibrated all six servos to a zero reference pose, then built the motion script two ways and compared them: teaching positions through the manual controls and saving the result, then writing servo values directly in code.</li>
+            <li>Wrapped the sequence in a macro loop so the pick-and-place cycle could repeat a specified number of times.</li>
+            <li>Simulated the intersection of the arm's work envelope with the Oxy plane and with a vertical plane at zero elevation angle, and checked the derived Z(X, Y) relationship against those intersections.</li>
+          </ul></div>
+        <div class="media"><figure><a class="shot" href="images/robotic-arm-lab.jpg"><img src="images/w/robotic-arm-lab-960.webp" srcset="images/w/robotic-arm-lab-480.webp 480w, images/w/robotic-arm-lab-960.webp 960w, images/w/robotic-arm-lab-1125.webp 1125w" sizes="(max-width: 60rem) 92vw, 32rem" width="1125" height="1500" alt="The six-degree-of-freedom arm on the lab bench beside the control workstation" loading="lazy" decoding="async"></a><figcaption>Bench setup and control station.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="bike-materials.html"><span>Next</span> Why bicycles use four materials <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

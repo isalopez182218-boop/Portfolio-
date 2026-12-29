@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing | Isaac M. Morel Lopez</title>
+<meta name="description" content="CNC programming in Fusion, GD&amp;T to ASME Y14.5, tolerance stacks, manual machining and 3D printing by Isaac M. Morel Lopez.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/manufacturing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manufacturing | Isaac M. Morel Lopez">
+<meta property="og:description" content="CNC programming in Fusion, GD&amp;T to ASME Y14.5, tolerance stacks, manual machining and 3D printing by Isaac M. Morel Lopez.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/manufacturing.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gd-pos" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5"/><path d="M9 0v18M0 9h18"/></symbol>
+  <symbol id="gd-flat" viewBox="0 0 18 18"><path d="M5 4h12l-4 10H1z"/></symbol>
+  <symbol id="gd-perp" viewBox="0 0 18 18"><path d="M9 2v13M1 15h16"/></symbol>
+</svg>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html">Work</a>
+      <a href="manufacturing.html" aria-current="page">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Manufacturing</h1>
+    <p class="lead">In fall 2026 I took manufacturing (ME 46200), trained in the machine shop as a Levy Practice Fellow, and used both on the capstone.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#cnc" aria-current="true">CNC programming</a>
+      <a href="#gdt">GD&amp;T</a>
+      <a href="#stack">Tolerance stack</a>
+      <a href="#shop">Machine shop</a>
+      <a href="#printing">3D printing</a>
+      <a href="#bearings">Bearing ratings</a>
+    </nav>
+
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="cnc" aria-labelledby="cnc-h">
+      <h2 id="cnc-h" tabindex="-1">24 parts in one load</h2>
+      <div class="cols ">
+        <div class="text"><p>For the ME 46200 final, a team of four planned production of an aluminum bottle opener on a Haas VF-2YT. I programmed and simulated the machining.</p>
+          <p>The first fixture held 30 parts and needed 34.45 in of travel on a machine that has 30. The redesign holds 24 on a 30 &times; 18 in plate, and everything fits in one load.</p>
+          <table class="spec"><tbody>
+            <tr><td>Operations and tools</td><td>96 operations, 7 tools</td></tr>
+            <tr><td>Time per load of 24</td><td>51.8 min</td></tr>
+            <tr><td>Spindle time per part</td><td>2.16 min</td></tr>
+            <tr><td>Estimated cost per part</td><td>$22.95 at 100, $7.84 at 1,000</td></tr>
+          </tbody></table>
+          <p class="note">Programmed and simulated. Neither this part nor the chip holder has been cut on a machine yet.</p></div>
+        <div class="media"><figure>
+          <div class="clip">
+            <video muted loop playsinline preload="none" poster="video/cam-fixture.jpg" width="1200" height="602" aria-label="Simulation of an end mill cutting pockets for 24 parts into the fixture plate"><source src="video/cam-fixture.mp4" type="video/mp4"></video>
+            <button type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0 12 6 2 12z"/></svg><span>Play</span></button>
+          </div>
+          <figcaption>My Fusion simulation of the fixture plate, sped up ten times. Blue is material still to be cut.</figcaption>
+        </figure>
+        <div class="pair fill" data-set><figure><a class="shot" href="images/cnc/fusion-chip-holder.jpg" style="--r:1.686"><img src="images/w/cnc-fusion-chip-holder-960.webp" srcset="images/w/cnc-fusion-chip-holder-480.webp 480w, images/w/cnc-fusion-chip-holder-960.webp 960w, images/w/cnc-fusion-chip-holder-1384.webp 1384w" sizes="(max-width: 60rem) 92vw, 18rem" width="1384" height="821" alt="Fusion window showing toolpaths on the chip holder and a total machining time of 19 minutes 51 seconds" loading="lazy" decoding="async"></a><figcaption>Chip holder base: nine operations, 19 min 51 s, posted to G-code.</figcaption></figure><figure><a class="shot" href="images/cnc/fusion-fixture.jpg" style="--r:1.686"><img src="images/w/cnc-fusion-fixture-960.webp" srcset="images/w/cnc-fusion-fixture-480.webp 480w, images/w/cnc-fusion-fixture-960.webp 960w, images/w/cnc-fusion-fixture-1384.webp 1384w" sizes="(max-width: 60rem) 92vw, 18rem" width="1384" height="821" alt="Fusion window showing the fixture plate loaded with 24 bottle openers" loading="lazy" decoding="async"></a><figcaption>The 24-station fixture, loaded.</figcaption></figure></div></div>
+      </div>
+      <a class="turn" href="#gdt"><span>Next</span> GD&amp;T <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="gdt" aria-labelledby="gdt-h">
+      <h2 id="gdt-h" tabindex="-1">GD&amp;T on a part that has to repeat</h2>
+      <p class="under">I toleranced the capstone&rsquo;s cutting head to ASME Y14.5-2018. These are the callouts for the frame that carries the insert.</p>
+      <div class="scroll-x"><table class="gdt">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Datum</th><th scope="col">Control, mm</th><th scope="col">Finishing step</th></tr></thead>
+        <tbody>
+              <tr><th scope="row">Ring-side face</th><td class="datum"><span>A</span></td><td><span class="fcf" role="img" aria-label="Flatness 0.1"><span><svg aria-hidden="true"><use href="#gd-flat"/></svg></span><span>0.1</span></span></td><td>Sanded on glass, 240 grit</td></tr>
+              <tr><th scope="row">Dowel hole, Ø4.0 H7</th><td class="datum"><span>B</span></td><td><span class="fcf" role="img" aria-label="Position diameter 0.1 at maximum material condition, datum A"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>Ø0.1<span class="mmc">M</span></span><span>A</span></span></td><td>Reamed</td></tr>
+              <tr><th scope="row">Dowel slot, 4.0 +0.10/0 wide</th><td class="datum"><span>C</span></td><td><span class="fcf" role="img" aria-label="Position 0.1 at maximum material condition, datums A and B"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>0.1<span class="mmc">M</span></span><span>A</span><span>B</span></span></td><td>Filed to a Ø4 gauge pin</td></tr>
+              <tr><th scope="row">Four M4 clearance holes, Ø4.5</th><td class="datum"></td><td><span class="fcf" role="img" aria-label="Position diameter 0.3 at maximum material condition, datums A, B and C"><span><svg aria-hidden="true"><use href="#gd-pos"/></svg></span><span>Ø0.3<span class="mmc">M</span></span><span>A</span><span>B</span><span>C</span></span></td><td>As printed</td></tr>
+              <tr><th scope="row">Linear rail seat</th><td class="datum"><span>D</span></td><td><span class="fcf-stack"><span class="fcf" role="img" aria-label="Perpendicularity 0.2, datum A"><span><svg aria-hidden="true"><use href="#gd-perp"/></svg></span><span>0.2</span><span>A</span></span><span class="fcf" role="img" aria-label="Flatness 0.1"><span><svg aria-hidden="true"><use href="#gd-flat"/></svg></span><span>0.1</span></span></span></td><td>Sanding block</td></tr>
+        </tbody></table></div>
+      <div class="cols ">
+        <div class="text"><h3>Why one hole became a slot</h3><p>The frame locates on a face, a dowel hole and a slot. The slot started as a second round hole. With printed hole positions, two round holes and two dowels fight each other, so the part binds or rocks when it is mounted.</p></div>
+        <div class="media"><figure class="fill"><a class="shot plate" href="images/aplp/cad-insert-station.jpg" style="--r:2.1"><img src="images/w/aplp-cad-insert-station-960.webp" srcset="images/w/aplp-cad-insert-station-480.webp 480w, images/w/aplp-cad-insert-station-960.webp 960w, images/w/aplp-cad-insert-station-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 32rem" width="1400" height="1050" alt="Model of the insert station with its rail, spring spool and insert" loading="lazy" decoding="async"></a><figcaption>The insert station those callouts belong to.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="#stack"><span>Next</span> Tolerance stack <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h" tabindex="-1">Where 0.035&nbsp;mm comes from</h2>
+      <p class="under">Eight sources of error add up to the depth of the cut. The worst case stays inside the target, and the two orange terms are the ones worth improving first.</p>
+      <div class="stack-chart">
+        <div class="stack-plot">
+          <div class="stack-bar" style="width:70.4%"><button type="button" class="key" style="flex:77 0 0" aria-label="Jacket flexing under the follower shoe, plus or minus 0.0077 millimetres"></button><button type="button" class="key" style="flex:75 0 0" aria-label="Shoe bearing runout, plus or minus 0.0075 millimetres"></button><button type="button" class="seg" style="flex:50 0 0" aria-label="Cable diameter change between shoe and edge, plus or minus 0.0050 millimetres"></button><button type="button" class="seg" style="flex:50 0 0" aria-label="Depth screw lock-nut slip, plus or minus 0.0050 millimetres"></button><button type="button" class="seg" style="flex:40 0 0" aria-label="Thermal growth of the printed body, plus or minus 0.0040 millimetres"></button><button type="button" class="seg" style="flex:30 0 0" aria-label="Stop screw seating, plus or minus 0.0030 millimetres"></button><button type="button" class="seg" style="flex:20 0 0" aria-label="Linear rail play, plus or minus 0.0020 millimetres"></button><button type="button" class="seg" style="flex:10 0 0" aria-label="Ledge bending, plus or minus 0.0010 millimetres"></button></div>
+          <div class="stack-mark" style="left:28%"><span>Statistical<br>&plusmn;0.014</span></div>
+          <div class="stack-mark" style="left:70.4%"><span>Worst case<br>&plusmn;0.035</span></div>
+          <div class="stack-mark limit" style="left:100%"><span>Target<br>&plusmn;0.050</span></div>
+        </div>
+        <div class="stack-axis" aria-hidden="true"><span>0</span><span>mm</span></div>
+        <div class="data"><table>
+          <caption>Error in the depth of the cut, &plusmn; mm</caption>
+          <tbody>
+              <tr class="key"><td><span class="swatch"></span>Jacket flexing under the follower shoe</td><td class="num">0.0077</td></tr>
+              <tr class="key"><td><span class="swatch"></span>Shoe bearing runout</td><td class="num">0.0075</td></tr>
+              <tr><td><span class="swatch"></span>Cable diameter change between shoe and edge</td><td class="num">0.0050</td></tr>
+              <tr><td><span class="swatch"></span>Depth screw lock-nut slip</td><td class="num">0.0050</td></tr>
+              <tr><td><span class="swatch"></span>Thermal growth of the printed body</td><td class="num">0.0040</td></tr>
+              <tr><td><span class="swatch"></span>Stop screw seating</td><td class="num">0.0030</td></tr>
+              <tr><td><span class="swatch"></span>Linear rail play</td><td class="num">0.0020</td></tr>
+              <tr><td><span class="swatch"></span>Ledge bending</td><td class="num">0.0010</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Calculated, not yet measured.</p>
+      </div>
+      <a class="turn" href="#shop"><span>Next</span> Machine shop <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="shop" aria-labelledby="shop-h">
+      <h2 id="shop-h" tabindex="-1">Machine shop training</h2>
+      <div class="cols ">
+        <div class="text"><p>I am a <a href="https://makerspace.ccny.cuny.edu/levy-practice-fellows#manufacturing">Levy Practice Fellow</a> on the manufacturing track, a year-long shop program at City College&rsquo;s makerspace.</p>
+          <p>The fall term ends in one part: a block that has been squared, brought to dimension, drilled and tapped on manual machines.</p>
+          <p class="note">Next, in spring 2027: manual lathe, CNC mills, and a final mechanism held to 0.003 in.</p></div>
+        <div class="media"><ul class="plain-list">
+          <li>Manual mill: squaring stock and machining to tolerance</li>
+          <li>Drill press and tapping</li>
+          <li>Bandsaw and stock preparation</li>
+          <li>Workholding, references and setups</li>
+          <li>Cutting theory, speeds and feeds</li>
+          <li>Reading drawings and measuring parts</li>
+          <li>Shop safety</li>
+        </ul></div>
+      </div>
+      <a class="turn" href="#printing"><span>Next</span> 3D printing <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="printing" aria-labelledby="printing-h">
+      <h2 id="printing-h" tabindex="-1">3D printing for parts that have to fit</h2>
+      <div class="cols ">
+        <div class="text"><p>Nearly every structural part of the capstone is printed on a Bambu Lab P2S. Each new filament starts with a small fit coupon: a row of bearing pockets, shaft holes and a test pinion. I press the real bearings in, and the hole that fits sets the bore for every part.</p>
+          <p>Designing for the process took the cutting head from 29 stacked blocks down to 12 parts. Bought rails and bearings replaced printed slides and axles.</p>
+          <table class="spec"><tbody>
+            <tr><td>Gears</td><td>0.12 mm layers, 4 walls, 6 on pinions</td></tr>
+            <tr><td>Structure</td><td>0.20 mm layers, 4 walls, 40% gyroid</td></tr>
+            <tr><td>Materials</td><td>PLA for first fits, PETG for working parts</td></tr>
+            <tr><td>Joining</td><td>Brass heat-set inserts, M3 and M4 screws</td></tr>
+          </tbody></table></div>
+        <div class="media"><div class="pair fill" data-set><figure><a class="shot" href="images/aplp/legacy-gearbox.jpg" style="--r:0.8"><img src="images/w/aplp-legacy-gearbox-960.webp" srcset="images/w/aplp-legacy-gearbox-480.webp 480w, images/w/aplp-legacy-gearbox-960.webp 960w, images/w/aplp-legacy-gearbox-1400.webp 1400w" sizes="(max-width: 60rem) 92vw, 18rem" width="1400" height="1082" alt="Red printed housing with an orange ring gear and idler gears" loading="lazy" decoding="async"></a><figcaption>An earlier all-gear drive, printed before the belt version replaced it.</figcaption></figure><figure><a class="shot" href="images/aplp/rig-vise.jpg" style="--r:0.8"><img src="images/w/aplp-rig-vise-960.webp" srcset="images/w/aplp-rig-vise-480.webp 480w, images/w/aplp-rig-vise-960.webp 960w, images/w/aplp-rig-vise-1500.webp 1500w" sizes="(max-width: 60rem) 92vw, 18rem" width="1500" height="1320" alt="Printed frame with an orange and blue V-jaw vise" loading="lazy" decoding="async"></a><figcaption>Printed frame and V-jaw vise, with bearings pressed in.</figcaption></figure></div></div>
+      </div>
+      <a class="turn" href="#bearings"><span>Next</span> Bearing ratings <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="bearings" aria-labelledby="bearings-h">
+      <h2 id="bearings-h" tabindex="-1">Checking a bearing catalog</h2>
+      <div class="cols ">
+        <div class="text"><p>For ME 46200 I studied how ball bearings are made, using the capstone&rsquo;s own bearings as the case. I recalculated their load ratings from the internal geometry with ISO 281 and carried the uncertainty through.</p></div>
+        <div class="media"><table class="spec"><tbody>
+          <tr><td>608ZZ dynamic load rating, calculated</td><td>3296 &plusmn; 28 N</td></tr>
+          <tr><td>Agreement with second-source catalogs, three bearings</td><td>within 0.2%</td></tr>
+          <tr><td>NSK ratings against the same calculation</td><td>9.6 to 10.7% higher</td></tr>
+          <tr><td>What that difference is worth in rated life</td><td>32 to 36%</td></tr>
+        </tbody></table></div>
+      </div>
+      <a class="turn" href="drone.html"><span>Next</span> Drone frame by generative design <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

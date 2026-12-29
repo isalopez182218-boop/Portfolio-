@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulldozer MK I robot | Isaac M. Morel Lopez</title>
+<meta name="description" content="A ground-up build: chassis designed in Fusion 360 and printed in PLA, sensors and servos driven by an Arduino UNO, delivered inside a fixed parts budget.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/robot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bulldozer MK I robot | Isaac M. Morel Lopez">
+<meta property="og:description" content="A ground-up build: chassis designed in Fusion 360 and printed in PLA, sensors and servos driven by an Arduino UNO, delivered inside a fixed parts budget.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/robot.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Bulldozer MK I robot</h1>
+    <p class="lead">A ground-up build: chassis designed in Fusion 360 and printed in PLA, sensors and servos driven by an Arduino UNO, delivered inside a fixed parts budget.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Program</dt><dd>BMCC Engineering Internship</dd></div><div><dt>When</dt><dd>Summer 2023, team of 3</dd></div><div><dt>Tools</dt><dd>Fusion 360, FDM 3D printing, Arduino UNO, C/C++, IR sensors</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">It ran the course on its own</h2>
+      <div class="cols ">
+        <div class="text"><p>The robot ran the course autonomously: following the tape, curving where needed, collecting balls, and dumping them at the finish. The build came in around $185 in parts. The team named PID control for the line-following loop as the next step, since bang-bang behavior was the limit on precision.</p>            <table class="spec"><caption>Build sheet</caption><tbody><tr><td>Controller</td><td>Arduino UNO REV3</td></tr>
+              <tr><td>Drive servos</td><td>2 &times; MG995 360&deg;</td></tr>
+              <tr><td>Actuator servos</td><td>MG995, SG90</td></tr>
+              <tr><td>Sensing</td><td>IR &times; 2, break-beam</td></tr>
+              <tr><td>Power</td><td>8&times;AA, 12 V</td></tr>
+              <tr><td>Structure</td><td>PLA, printed in-house</td></tr>
+              <tr><td>Parts cost</td><td>&asymp; $185</td></tr></tbody></table></div>
+        <div class="media"><figure><a class="shot" href="images/bulldozer-robot.jpg"><img src="images/w/bulldozer-robot-952.webp" srcset="images/w/bulldozer-robot-480.webp 480w, images/w/bulldozer-robot-952.webp 952w" sizes="(max-width: 60rem) 92vw, 32rem" width="952" height="1288" alt="The assembled Bulldozer MK I robot with printed chassis, Arduino, servos and ball hopper" loading="lazy" decoding="async"></a><figcaption>Bulldozer MK I assembled: printed chassis, Arduino UNO, drive servos, and the collection hopper.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols ">
+        <div class="text"><h3>Problem</h3><p>Design and build an autonomous robot that follows a black tape line, collects ping-pong balls along the route, and dumps them at the end, within imposed limits on dimensions and mode of operation, and with cost and safety treated as design constraints.</p><h3>Approach</h3><ul>
+            <li>Designed the chassis in Fusion 360 around the components it had to carry (battery pack, breadboard, servos, sensor mounts, ball hopper), then printed the whole structure in PLA.</li>
+            <li>Wired IR obstacle-avoidance sensors and an IR break-beam sensor to sequence operation: the sensors decide when the robot turns, when it grabs, and when it releases.</li>
+            <li>Programmed the Arduino UNO as a set of functions inside a continuous loop, so line following, collection, and dumping run as one uninterrupted routine.</li>
+            <li>Iterated on the first prototype: the original chassis sat too high off the ground to pick up a ball, so the team designed and attached a front ramp.</li>
+          </ul></div>
+        <div class="media"><figure><a class="shot" href="images/bulldozer-detail.jpg"><img src="images/w/bulldozer-detail-960.webp" srcset="images/w/bulldozer-detail-480.webp 480w, images/w/bulldozer-detail-960.webp 960w, images/w/bulldozer-detail-1112.webp 1112w" sizes="(max-width: 60rem) 92vw, 32rem" width="1112" height="1401" alt="Close-up of the Arduino board and servo wiring on the printed chassis" loading="lazy" decoding="async"></a><figcaption>Controller and servo wiring.</figcaption></figure></div>
+      </div>
+      <a class="turn" href="arm.html"><span>Next</span> Six-axis robotic arm <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-bar">
+    <span class="viewer-count" aria-live="polite"></span>
+    <div>
+      <button type="button" aria-label="Previous photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+      <button type="button" aria-label="Next photo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6.5 3 6 6-6 6"/></svg></button>
+      <button type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

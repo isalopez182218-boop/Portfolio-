@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure for a 30 × 28 ft house | Isaac M. Morel Lopez</title>
+<meta name="description" content="A first structural design done end to end: load path, member sizing in industry software, and a full material budget for a 30 × 28 ft house.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/house.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Structure for a 30 × 28 ft house | Isaac M. Morel Lopez">
+<meta property="og:description" content="A first structural design done end to end: load path, member sizing in industry software, and a full material budget for a 30 × 28 ft house.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/house.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Structure for a 30 &times; 28 ft house</h1>
+    <p class="lead">A first structural design done end to end: load path, member sizing in industry software, and a full material budget for a 30 &times; 28 ft house.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Program</dt><dd>BMCC Engineering Internship</dd></div><div><dt>When</dt><dd>May &ndash; Aug 2023</dd></div><div><dt>Tools</dt><dd>WoodWorks, Sizer, AASHTO / IBC / ACI, Cost estimation</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">A complete structure, costed</h2>
+      <div class="cols ">
+        <div class="text"><p>A complete 30 &times; 28 ft structural design with a $98,766 material budget, broken down by member type: columns dominated at $46,400, roughly three times the beam cost. This was also the project that moved me from civil toward mechanical.</p></div>
+        <div class="media"><table class="bars"><caption>Material cost by member</caption><tbody><tr><th scope="row">Columns</th><td class="bar"><span style="width:100.0%"></span></td><td class="num">$46,400</td></tr><tr><th scope="row">Walls</th><td class="bar"><span style="width:52.7%"></span></td><td class="num">$24,432</td></tr><tr><th scope="row">Beams</th><td class="bar"><span style="width:35.1%"></span></td><td class="num">$16,300</td></tr><tr><th scope="row">Joists</th><td class="bar"><span style="width:25.1%"></span></td><td class="num">$11,634</td></tr><tr class="total"><th scope="row">Total</th><td></td><td class="num">$98,766</td></tr></tbody></table></div>
+      </div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols method">
+        <div class="text"><h3>Problem</h3><p>Take a residential structure from load definition through member sizing to a costed bill of materials, working under real construction codes rather than textbook idealizations.</p></div>
+        <div class="media"><h3>Approach</h3><ul>
+            <li>Worked through dead, live, dynamic, and wind loads in PSF and PLF, separating point loads on columns from area loads on joists and beams, and traced the load path floor &rarr; beams &rarr; girders &rarr; columns &rarr; foundation &rarr; soil.</li>
+            <li>Sized members in WoodWorks, then moved to Sizer for the full floor plan, and compared the two tools directly.</li>
+            <li>Designed beams, columns, joists, walls, and stairs against AASHTO, IBC, and ACI provisions.</li>
+            <li>Built the cost analysis from the design, and stated its limit plainly: materials only, no labor.</li>
+          </ul></div>
+      </div>
+      <a class="turn" href="bridge.html"><span>Next</span> Tongue-depressor bridge <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

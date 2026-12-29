@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse turbine stage | Isaac M. Morel Lopez</title>
+<meta name="description" content="A zero-reaction control stage designed from Rankine cycle conditions down to blade height, then swept across nozzle angle to prove the design point was the right one.">
+<meta name="author" content="Isaac M. Morel Lopez">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://isalopez182218-boop.github.io/Portfolio-/turbine.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impulse turbine stage | Isaac M. Morel Lopez">
+<meta property="og:description" content="A zero-reaction control stage designed from Rankine cycle conditions down to blade height, then swept across nozzle angle to prove the design point was the right one.">
+<meta property="og:url" content="https://isalopez182218-boop.github.io/Portfolio-/turbine.html">
+<meta property="og:image" content="https://isalopez182218-boop.github.io/Portfolio-/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Times,serif' font-size='34' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=96a666bb">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="script.js?v=994aa68a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="./">Isaac M. Morel Lopez</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Site">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="manufacturing.html">Manufacturing</a>
+      <a href="research.html">Research</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="button quiet" href="Isaac-Morel-Lopez-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main" class="spread">
+  <header class="spine">
+    <h1>Impulse turbine stage</h1>
+    <p class="lead">A zero-reaction control stage designed from Rankine cycle conditions down to blade height, then swept across nozzle angle to prove the design point was the right one.</p>
+    <nav class="chapters" aria-label="On this page">
+      <a href="#result" aria-current="true">Result</a>
+      <a href="#method">How it was done</a>
+    </nav>
+    <dl class="colophon"><div><dt>Course</dt><dd>ME 43000, Thermal Systems Analysis &amp; Design</dd></div><div><dt>When</dt><dd>Fall 2025, individual</dd></div><div><dt>Tools</dt><dd>NIST steam tables, Velocity triangles, Zweifel criterion, MATLAB</dd></div></dl>
+  </header>
+  <div class="sheet">
+    <section class="chapter is-on" id="result" aria-labelledby="result-h">
+      <h2 id="result-h" tabindex="-1">The design point met every target</h2>
+      <div class="cols ">
+        <div class="text"><p>The design point met every target, with a mean radius of about 1.18 ft (28.4 in mean diameter, reasonable for a high-pressure first stage) and roughly 0.8 in of blade height at mid-span. The parametric sweep showed why: below 8&deg; the loading climbs toward the stress limit, above 12&deg; the efficiency falls off.</p></div>
+        <div class="media">            <table class="spec"><caption>Stage design point</caption><tbody><tr><td>Inlet pressure</td><td>1600 psi</td></tr>
+              <tr><td>Inlet temperature</td><td>1000 &deg;F</td></tr>
+              <tr><td>Mass flow</td><td>345.7 lbm/s</td></tr>
+              <tr><td>Enthalpy drop</td><td>26 Btu/lbm</td></tr>
+              <tr><td>Spouting velocity</td><td>&asymp; 1140 ft/s</td></tr>
+              <tr><td>U/V&#8320;</td><td>0.39</td></tr>
+              <tr><td>Rotational speed</td><td>3600 rpm</td></tr>
+              <tr><td>Mean radius</td><td>1.18 ft</td></tr>
+              <tr><td>Nozzle angle &alpha;&#8322;</td><td>10.5&deg;</td></tr>
+              <tr><td>Stage efficiency</td><td>&gt; 90%</td></tr></tbody></table></div>
+      </div>
+      <a class="turn" href="#method"><span>Next</span> How it was done <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+    <section class="chapter" id="method" aria-labelledby="method-h">
+      <h2 id="method-h" tabindex="-1">How it was done</h2>
+      <div class="cols method">
+        <div class="text"><h3>Problem</h3><p>Design the high-pressure control stage of a steam turbine for throttle conditions of 1600 psi and 1000 &deg;F at 345.7 lbm/s, extracting a 26 Btu/lbm isentropic enthalpy drop, with stage loading &psi; &lt; 3 and stage efficiency at or above 90%.</p></div>
+        <div class="media"><h3>Approach</h3><ul>
+            <li>Worked a 15-step mean-line design: spouting velocity from the enthalpy drop, blade speed from the blade-speed ratio, velocity triangles at nozzle and rotor exit, then flow areas, blade height, chord, spacing, and blade count.</li>
+            <li>Fixed rotational speed at 3600 rpm because the rotor couples directly to a two-pole 60 Hz generator, which, with the target blade speed, sets the mean radius rather than leaving it free.</li>
+            <li>Sized blade spacing with the Zweifel criterion and carried a blade friction factor through, so the efficiency figure is an estimate rather than an ideal.</li>
+            <li>Swept nozzle outlet angle from 8&deg; to 15&deg; to map the loading-versus-efficiency trade and confirm the chosen 10.5&deg; sits in the optimal band.</li>
+          </ul></div>
+      </div>
+      <a class="turn" href="robot.html"><span>Next</span> Bulldozer MK I robot <svg class="arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></a>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
